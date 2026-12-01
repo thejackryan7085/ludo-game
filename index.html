@@ -538,20 +538,229 @@
         font:inherit; font-weight:600; background:rgba(7,15,43,.7); color:#f8fafc; min-height:46px;
       }
       .chat-input-row .btn{ flex:0 0 auto; min-height:46px; padding:9px 18px; border-radius:11px; }
+
+      /* ---------- Premium pack: splash, hero, podium, stats, avatars ---------- */
+      body::before{
+        content:""; position:fixed; inset:0; z-index:0; pointer-events:none;
+        background:
+          radial-gradient(circle at 15% 20%, rgba(253,224,71,.10) 0, transparent 32%),
+          radial-gradient(circle at 85% 75%, rgba(37,99,235,.16) 0, transparent 38%),
+          radial-gradient(circle at 70% 12%, rgba(220,38,38,.07) 0, transparent 26%);
+        animation:bgGlow 14s ease-in-out infinite alternate;
+      }
+      @keyframes bgGlow{ from{ opacity:.65; transform:translateY(0);} to{ opacity:1; transform:translateY(-14px);} }
+      .wrap{ position:relative; z-index:1; }
+      #splash{
+        position:fixed; inset:0; z-index:200; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px;
+        background:radial-gradient(circle at 50% 32%, #1e3a8a 0%, #0f1f54 55%, #070f2b 100%);
+        transition:opacity .45s ease, visibility .45s ease;
+      }
+      #splash.hide{ opacity:0; visibility:hidden; pointer-events:none; }
+      #splash .splash-crown{
+        font-size:4.2rem; line-height:1; position:relative; overflow:hidden; border-radius:24px; padding:10px 16px;
+        background:linear-gradient(135deg,#fde047,#f59e0b 60%,#d97706); box-shadow:0 14px 34px rgba(245,158,11,.45), inset 0 1px 0 rgba(255,255,255,.6);
+        animation:splashPop .7s ease-out;
+      }
+      @keyframes splashPop{ from{ transform:scale(.7); opacity:0;} to{ transform:scale(1); opacity:1;} }
+      #splash .splash-title{ font-weight:900; font-size:2rem; letter-spacing:.14em; color:#fde047; text-shadow:0 3px 18px rgba(253,224,71,.45); }
+      #splash .splash-sub{ font-weight:700; font-size:.85rem; letter-spacing:.22em; color:rgba(191,219,254,.85); text-transform:uppercase; }
+      .hero-strip{
+        display:flex; gap:14px; align-items:center; margin:4px 0 16px; padding:12px;
+        border:1px solid rgba(251,191,36,.35); border-radius:14px;
+        background:linear-gradient(120deg, rgba(245,158,11,.14), rgba(30,58,138,.35) 55%, rgba(7,15,43,.4));
+      }
+      .mini-board{
+        width:104px; height:104px; flex:0 0 auto; border-radius:12px; overflow:hidden; position:relative;
+        display:grid; grid-template-columns:1fr 1fr; grid-template-rows:1fr 1fr;
+        border:3px solid #b45309; box-shadow:0 8px 20px rgba(0,0,0,.4), inset 0 0 0 2px rgba(255,255,255,.25);
+      }
+      .mini-board .mq{ position:relative; }
+      .mini-board .mq::after{ content:""; position:absolute; inset:22%; background:#fff; border-radius:18%; box-shadow:inset 0 0 0 2px rgba(0,0,0,.08); }
+      .mini-board .mq i{ position:absolute; width:17%; height:17%; border-radius:50%; z-index:2; border:2px solid #fff; box-shadow:0 2px 5px rgba(0,0,0,.4); }
+      .mini-board .mc{
+        position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); z-index:3;
+        width:30%; height:30%; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:.95rem;
+        background:radial-gradient(circle at 35% 30%, #fef3c7, #fde047 50%, #d97706); border:2px solid #92400e;
+      }
+      .hero-copy{ flex:1 1 auto; min-width:0; }
+      .hero-copy b{ display:block; color:#fde047; font-size:1.02rem; margin-bottom:3px; }
+      .hero-copy span{ color:var(--muted); font-weight:600; font-size:.88rem; line-height:1.45; display:block; }
+      .stats-line{
+        display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin:0 0 14px; padding:9px 12px;
+        border:1px dashed rgba(251,191,36,.45); border-radius:12px; background:rgba(7,15,43,.5);
+        font-weight:800; font-size:.9rem; color:#fde047;
+      }
+      .stats-line .stats-reset{
+        margin-left:auto; background:none; border:0; color:rgba(191,219,254,.8); font:inherit; font-size:.78rem; font-weight:700;
+        cursor:pointer; text-decoration:underline; min-height:32px; padding:2px 6px;
+      }
+      .stats-line .stats-reset.confirm{ color:#fda4af; text-decoration:none; }
+      .howto-grid{ display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:8px 0 4px; }
+      .howto-card{
+        display:flex; gap:9px; align-items:flex-start; padding:10px; border-radius:12px;
+        background:rgba(7,15,43,.55); border:1px solid rgba(147,197,253,.22);
+      }
+      .howto-card .hc-icon{ font-size:1.3rem; line-height:1.2; flex:0 0 auto; }
+      .howto-card b{ display:block; font-size:.9rem; color:#f8fafc; }
+      .howto-card span{ display:block; font-size:.8rem; color:var(--muted); font-weight:600; line-height:1.4; margin-top:1px; }
+      .howto-more{ color:var(--muted); font-weight:600; font-size:.84rem; line-height:1.5; margin:6px 0 2px; }
+      /* Avatars: gold-ring initial letters */
+      .pod .avatar.avatar-letter{
+        font-family:"Inter",sans-serif; font-weight:900; font-size:1.15rem; color:#fff;
+        border:2.5px solid #fbbf24; border-radius:50%;
+        text-shadow:0 1px 3px rgba(0,0,0,.55); position:relative;
+        box-shadow:0 0 0 2px rgba(146,64,14,.45), inset 0 -6px 10px rgba(0,0,0,.28), inset 0 4px 6px rgba(255,255,255,.3);
+      }
+      .pod .avatar .cpu-chip{
+        position:absolute; bottom:-7px; left:50%; transform:translateX(-50%);
+        font-size:.5rem; font-weight:900; letter-spacing:.05em; padding:1px 5px; border-radius:99px;
+        background:#f59e0b; color:#1e1b4b; border:1px solid #92400e; text-shadow:none; line-height:1.5;
+      }
+      /* Dice: moulded pips + richer tumble */
+      .dice .pip, .pod-dice .pip{ box-shadow:inset 0 2px 3px rgba(0,0,0,.6), inset 0 -1px 1px rgba(255,255,255,.45); }
+      .dice.neutral, .pod-dice.neutral{ display:flex !important; align-items:center; justify-content:center; }
+      .dice .neutral-face, .pod-dice .neutral-face{ font-size:1.7rem; line-height:1; filter:drop-shadow(0 2px 3px rgba(0,0,0,.3)); }
+      .pod-dice .neutral-face{ font-size:1.15rem; }
+      .dice.rolling, .pod-dice.rolling{ animation:diceTumble .22s linear infinite !important; }
+      @keyframes diceTumble{
+        0%{ transform:rotate(-14deg) scale(1.1) translateY(-3px); }
+        50%{ transform:rotate(12deg) scale(.94) translateY(2px); }
+        100%{ transform:rotate(-14deg) scale(1.1) translateY(-3px); }
+      }
+      .dice.landed, .pod-dice.landed{ animation:diceLand2 .45s ease-out !important; }
+      @keyframes diceLand2{ 0%{ transform:scale(1);} 32%{ transform:scale(1.24) rotate(4deg) translateY(-4px);} 62%{ transform:scale(.9) translateY(1px);} 100%{ transform:scale(1);} }
+      /* Token hop arc + shadow */
+      .token.hopping{
+        animation:hopArc .34s ease-in-out infinite alternate !important; z-index:9;
+        box-shadow:0 12px 14px rgba(0,0,0,.45), inset -3px -5px 0 rgba(0,0,0,.28), inset 3px 4px 0 rgba(255,255,255,.5);
+      }
+      @keyframes hopArc{ from{ margin-top:0; transform:translate(-50%,-50%) scale(1);} to{ margin-top:-11px; transform:translate(-50%,-50%) scale(1.1);} }
+      /* Board material */
+      .board-frame{
+        background:linear-gradient(145deg, #fff7ae 0%, #fbbf24 22%, #b45309 48%, #fde047 72%, #92400e 100%) !important;
+        box-shadow:0 20px 50px rgba(0,0,0,.6), 0 0 0 2px rgba(255,255,255,.14), inset 0 2px 3px rgba(255,255,255,.75), inset 0 -3px 6px rgba(0,0,0,.35) !important;
+        position:relative;
+      }
+      .board{ box-shadow:inset 0 0 0 2px rgba(146,64,14,.35), inset 0 5px 16px rgba(15,23,42,.22), inset 0 -4px 10px rgba(15,23,42,.12); }
+      .center-medal{ width:11% !important; overflow:hidden; }
+      .center-medal::after{
+        content:""; position:absolute; top:0; left:-90%; width:45%; height:100%;
+        background:linear-gradient(100deg, transparent, rgba(255,255,255,.55), transparent);
+        transform:skewX(-18deg); animation:medalShine 3.4s ease-in-out infinite;
+      }
+      @keyframes medalShine{ 0%,55%{ left:-90%; } 100%{ left:140%; } }
+      .yard.yard-off{ filter:saturate(.45) brightness(.82); }
+      .yard.yard-off::after{
+        content:""; position:absolute; inset:0; pointer-events:none;
+        background:repeating-linear-gradient(45deg, rgba(7,15,43,.20) 0 10px, transparent 10px 20px);
+      }
+      .yard{ position:absolute; overflow:hidden; }
+      /* Join room: one line at all widths */
+      .online-row .btn{ white-space:nowrap; }
+      #joinRoomBtn{ white-space:nowrap; flex:0 0 auto; min-width:118px; }
+      #createRoomBtn{ white-space:nowrap; }
+      .online-row input[type="text"]{ min-width:0; }
+      /* Winner podium */
+      .podium-wrap{ position:relative; margin:4px 0 14px; padding-top:6px; }
+      .podium-wrap::before{
+        content:""; position:absolute; left:50%; top:-6px; width:230px; height:230px; transform:translateX(-50%); pointer-events:none; opacity:.5;
+        background:repeating-conic-gradient(from 0deg at 50% 50%, rgba(253,224,71,.20) 0deg 9deg, transparent 9deg 24deg);
+        border-radius:50%; animation:podiumRays 26s linear infinite;
+        -webkit-mask-image:radial-gradient(circle, #000 0 58%, transparent 72%); mask-image:radial-gradient(circle, #000 0 58%, transparent 72%);
+      }
+      @keyframes podiumRays{ to{ transform:translateX(-50%) rotate(360deg);} }
+      .podium{ display:flex; align-items:flex-end; justify-content:center; gap:10px; position:relative; }
+      .podium-col{ display:flex; flex-direction:column; align-items:center; width:31%; }
+      .podium-col .p-avatar{
+        width:52px; height:52px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+        font-weight:900; font-size:1.3rem; color:#fff; text-shadow:0 1px 3px rgba(0,0,0,.55);
+        border:3px solid #fbbf24; box-shadow:0 0 0 2px rgba(146,64,14,.5), 0 8px 18px rgba(0,0,0,.45), inset 0 -6px 10px rgba(0,0,0,.3);
+      }
+      .podium-col.first .p-avatar{ width:64px; height:64px; font-size:1.6rem; }
+      .podium-col .p-medal{ font-size:1.25rem; margin-top:5px; line-height:1; }
+      .podium-col.first .p-medal{ font-size:1.6rem; }
+      .podium-col .p-pname{ font-weight:800; font-size:.82rem; margin-top:3px; max-width:100%; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+      .podium-col .p-block{
+        margin-top:7px; width:100%; border-radius:9px 9px 0 0; border:1px solid rgba(251,191,36,.5); border-bottom:0;
+        background:linear-gradient(180deg, rgba(245,158,11,.35), rgba(7,15,43,.65));
+        display:flex; align-items:flex-start; justify-content:center; padding-top:6px;
+        font-weight:900; color:#fde047; font-size:1rem;
+      }
+      .podium-col.first .p-block{ height:64px; }
+      .podium-col.second .p-block{ height:46px; }
+      .podium-col.third .p-block{ height:34px; }
+      @media (max-width:480px){
+        .hero-strip{ padding:10px; gap:10px; }
+        .mini-board{ width:88px; height:88px; }
+        .howto-grid{ grid-template-columns:1fr 1fr; gap:6px; }
+        .howto-card{ padding:8px; }
+      }
+      @media (prefers-reduced-motion: reduce){
+        body::before, .center-medal::after, .podium-wrap::before, #splash .splash-crown{ animation:none !important; }
+        .dice.rolling, .pod-dice.rolling, .token.hopping{ animation:none !important; }
+      }
       @media (prefers-reduced-motion: reduce){
         .chat-panel{ transition:none; }
         .token.movable, .pchip.turn, .dice.rolling, .dice.can-roll{ animation:none; }
         .pod.turn, .win-card .trophy, .win-card::before, .token.hopping, .dice.landed, .pod-dice.landed, .dice.six-flash, .capture-burst .ring, .capture-burst .spark, .six-pop{ animation:none; }
         .reaction-bubble{ transition:none; }
       }
+      /* ---------- Sound settings popover ---------- */
+      .sound-wrap{ position:relative; display:inline-flex; }
+      .sound-panel{
+        position:absolute; top:calc(100% + 8px); right:0; z-index:90; width:min(300px, 86vw);
+        background:linear-gradient(180deg, rgba(23,42,102,.98) 0%, rgba(10,19,52,.99) 100%);
+        border:1px solid rgba(251,191,36,.5); border-radius:14px; box-shadow:0 18px 44px rgba(0,0,0,.6);
+        padding:14px; color:#f8fafc; text-align:left;
+      }
+      .sound-panel[hidden]{ display:none !important; }
+      .sound-panel h3{ margin:0 0 4px; font-size:1rem; font-weight:900; color:#fde047; }
+      .sound-panel .sp-sub{ margin:0 0 10px; font-size:.8rem; font-weight:600; color:var(--muted); line-height:1.4; }
+      .sp-row{ display:flex; align-items:center; gap:10px; padding:9px 0; border-top:1px solid rgba(147,197,253,.18); }
+      .sp-row .sp-label{ flex:1 1 auto; min-width:0; font-weight:800; font-size:.92rem; }
+      .sp-row .sp-label small{ display:block; font-weight:600; font-size:.74rem; color:var(--muted); margin-top:1px; }
+      .sp-switch{ position:relative; width:50px; height:28px; flex:0 0 auto; min-height:28px; padding:0; border-radius:999px; border:1px solid rgba(147,197,253,.4); background:rgba(7,15,43,.8); cursor:pointer; transition:background .15s ease, border-color .15s ease; }
+      .sp-switch::after{ content:""; position:absolute; top:2px; left:2px; width:22px; height:22px; border-radius:50%; background:#94a3b8; transition:left .15s ease, background .15s ease; }
+      .sp-switch[aria-checked="true"]{ background:rgba(245,158,11,.35); border-color:#fbbf24; }
+      .sp-switch[aria-checked="true"]::after{ left:24px; background:#fde047; }
+      .sp-vol{ padding:8px 0 10px; border-top:1px solid rgba(147,197,253,.18); }
+      .sp-vol .sp-vol-head{ display:flex; justify-content:space-between; align-items:baseline; font-weight:800; font-size:.9rem; margin-bottom:6px; }
+      .sp-vol .sp-vol-head output{ font-size:.8rem; color:#fde047; font-weight:800; }
+      .sp-vol input[type="range"]{ width:100%; min-height:28px; accent-color:#f59e0b; cursor:pointer; margin:0; }
+      .sp-close{ width:100%; margin-top:6px; }
+      @media (max-width:420px){ .sound-panel{ position:fixed; right:10px; left:10px; width:auto; top:64px; } }
     </style>
   </head>
   <body>
+    <div id="splash" aria-hidden="true"><div class="splash-crown">👑</div><div class="splash-title">LUDO ROYAL</div><div class="splash-sub">Online &amp; Friends Edition</div></div>
     <div class="wrap">
       <div class="topbar">
         <div class="brand"><span class="crown-tile" aria-hidden="true">👑</span><span><span class="brand-title">LUDO ROYAL</span><span class="brand-sub">Online &amp; Friends Edition</span></span></div>
         <div class="top-actions">
-          <button class="btn btn-ghost" id="soundBtn" type="button" aria-label="Toggle sound">🔊 Sound</button>
+          <span class="sound-wrap">
+            <button class="btn btn-ghost" id="soundBtn" type="button" aria-label="Open sound settings" aria-haspopup="dialog" aria-expanded="false">🔊 Sound</button>
+            <div class="sound-panel" id="soundPanel" role="dialog" aria-label="Sound settings" hidden>
+              <h3>🔊 Sound settings</h3>
+              <p class="sp-sub">Music starts after your first tap on the page. Everything here is saved on this device.</p>
+              <div class="sp-row">
+                <span class="sp-label">🎵 Background music<small>Gentle royal loop while you play</small></span>
+                <button class="sp-switch" id="musicToggle" type="button" role="switch" aria-checked="true" aria-label="Background music on or off"></button>
+              </div>
+              <div class="sp-row">
+                <span class="sp-label">🔔 Sound effects<small>Dice, moves, captures, wins</small></span>
+                <button class="sp-switch" id="sfxToggle" type="button" role="switch" aria-checked="true" aria-label="Sound effects on or off"></button>
+              </div>
+              <div class="sp-vol">
+                <div class="sp-vol-head"><label for="musicVol">🎵 Music volume</label><output id="musicVolOut" for="musicVol">35%</output></div>
+                <input type="range" id="musicVol" min="0" max="100" step="1" value="35" aria-label="Music volume" />
+              </div>
+              <div class="sp-vol">
+                <div class="sp-vol-head"><label for="sfxVol">🔔 Effects volume</label><output id="sfxVolOut" for="sfxVol">80%</output></div>
+                <input type="range" id="sfxVol" min="0" max="100" step="1" value="80" aria-label="Effects volume" />
+              </div>
+              <button class="btn btn-main sp-close" id="soundPanelClose" type="button">Done</button>
+            </div>
+          </span>
           <button class="btn btn-ghost" id="newGameBtn" type="button">↺ New game</button>
         </div>
       </div>
@@ -568,6 +777,17 @@
         </div>
         <h1>Set up your match</h1>
         <p class="sub">Play with friends on this device (pass &amp; play), against the computer, or a mix of both.</p>
+        <div class="hero-strip" aria-hidden="true">
+          <div class="mini-board">
+            <div class="mq" style="background:#16a34a"><i style="left:30%;top:30%;background:#16a34a"></i></div>
+            <div class="mq" style="background:#eab308"><i style="left:58%;top:30%;background:#eab308"></i></div>
+            <div class="mq" style="background:#dc2626"><i style="left:30%;top:58%;background:#dc2626"></i></div>
+            <div class="mq" style="background:#2563eb"><i style="left:58%;top:58%;background:#2563eb"></i></div>
+            <div class="mc">👑</div>
+          </div>
+          <div class="hero-copy"><b>The royal race home 👑</b><span>Roll sixes, capture rivals, guard your blocks — and be the first to bring all four tokens home.</span></div>
+        </div>
+        <div class="stats-line" id="statsLine"><span id="statsText">🏆 My record — Games: 0 · Wins: 0</span><button class="stats-reset" id="statsResetBtn" type="button">reset</button></div>
         <div class="online-box">
           <h2>🌐 Play online with friends</h2>
           <p class="sub">Everyone plays on their own phone, live in one match. Create a room and share the code — or join a friend's room.</p>
@@ -605,15 +825,13 @@
         <button class="btn btn-main start" id="startBtn" type="button">▶ Start game</button>
         <div class="howto">
           <summary>How to play</summary>
-          <ul>
-            <li>Roll a <b>6</b> to bring a token out of your yard onto the board.</li>
-            <li>Tap one of your glowing tokens to move it. Landing on an opponent sends them back to their yard.</li>
-            <li>Star squares (★) and starting squares are <b>safe</b> — nobody can be captured there.</li>
-            <li>Rolling a 6, capturing, or getting a token home earns an <b>extra turn</b>. Three 6s in a row loses the turn.</li>
-            <li>A token finishes only on an <b>exact roll</b> — if the roll is bigger than the steps left, that token can't move.</li>
-            <li>Two or more of your tokens on one square form a <b>block</b>: opponents can't capture them and can't pass through that square.</li>
-            <li>Race all 4 tokens around the board and up your coloured home column — first to get all 4 home wins!</li>
-          </ul>
+          <div class="howto-grid">
+            <div class="howto-card"><span class="hc-icon">🎲</span><div><b>Roll a 6</b><span>Brings a token out of your yard. A 6, a capture or a token home earns an extra turn — but three 6s in a row loses it.</span></div></div>
+            <div class="howto-card"><span class="hc-icon">⚔️</span><div><b>Capture</b><span>Land on an opponent to send them back to their yard. Tap one of your glowing tokens to move it.</span></div></div>
+            <div class="howto-card"><span class="hc-icon">⭐</span><div><b>Safe squares</b><span>Star squares (★) and starting squares are safe — nobody can be captured there.</span></div></div>
+            <div class="howto-card"><span class="hc-icon">🏠</span><div><b>Finish exact</b><span>Race up your coloured home column — a token finishes only on an exact roll. First to get all 4 home wins!</span></div></div>
+          </div>
+          <p class="howto-more">🧱 Two or more of your tokens on one square form a <b>block</b>: opponents can't capture them and can't pass through that square.</p>
         </div>
       </section>
 
@@ -689,6 +907,7 @@
         <div class="trophy">🏆</div>
         <h2 id="winTitle">Winner!</h2>
         <p id="winSub"></p>
+        <div class="podium-wrap" id="podiumWrap"><div class="podium" id="podium"></div></div>
         <div class="rank-list" id="rankList"></div>
         <button class="btn btn-main" id="rematchBtn" type="button" style="width:100%; min-height:52px; display:none;">🔁 Rematch — back to lobby</button>
         <p id="rematchHint" style="display:none; margin:0 0 12px;"></p>
@@ -751,10 +970,22 @@
       var sixStreak = 0;
       var ranks = [];           // playerSlots in finishing order
       var finished = {};        // slot -> true
-      var soundOn = true;
+      // ----- Audio preferences (saved on this device) -----
+      var AUDIO_KEY = "ludo_audio_v1";
+      var audioPrefs = { musicOn: true, sfxOn: true, musicVol: 0.35, sfxVol: 0.8 };
+      try{
+        var savedAudio = JSON.parse(localStorage.getItem(AUDIO_KEY) || "null");
+        if(savedAudio){
+          if(typeof savedAudio.musicOn === "boolean") audioPrefs.musicOn = savedAudio.musicOn;
+          if(typeof savedAudio.sfxOn === "boolean") audioPrefs.sfxOn = savedAudio.sfxOn;
+          if(typeof savedAudio.musicVol === "number") audioPrefs.musicVol = Math.min(1, Math.max(0, savedAudio.musicVol));
+          if(typeof savedAudio.sfxVol === "number") audioPrefs.sfxVol = Math.min(1, Math.max(0, savedAudio.sfxVol));
+        }
+      }catch(e){}
+      function saveAudioPrefs(){ try{ localStorage.setItem(AUDIO_KEY, JSON.stringify(audioPrefs)); }catch(e){} }
       var busy = false;
       var podDiceEls = {};      // config slot -> pod dice element
-      var currentFace = 6;      // face currently shown on the active dice
+      var currentFace = 0;      // face currently shown on the active dice (0 = neutral, nobody has rolled yet)
       var lastDice = [];        // config slot -> last value that player rolled (0 = none yet)
       var AVATARS = { red:"👑", green:"🦁", yellow:"🐯", blue:"🦅" };
       // ----- Turn timer (online only, 30s) -----
@@ -787,35 +1018,161 @@
       var diceEl = $("dice"), rollBtn = $("rollBtn"), toastEl = $("toast");
       var tokenEls = []; // [slot][4]
 
-      // ---------- Sound (tiny WebAudio blips) ----------
-      var actx = null;
-      function beep(freq, dur, type, vol){
-        if(!soundOn) return;
+      // ---------- Sound: WebAudio effects + gentle royal music loop ----------
+      // One shared AudioContext, two buses: sfxGain (all effect beeps) and
+      // musicGain (the background loop). Volumes/toggles live in audioPrefs
+      // and are applied live to the bus gains.
+      var actx = null, sfxGain = null, musicGain = null, audioUnlocked = false;
+      function ensureAudio(){
         try{
-          if(!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
+          if(!actx){
+            var AC = window.AudioContext || window.webkitAudioContext;
+            if(!AC) return false;
+            actx = new AC();
+            sfxGain = actx.createGain(); sfxGain.gain.value = audioPrefs.sfxVol; sfxGain.connect(actx.destination);
+            musicGain = actx.createGain(); musicGain.gain.value = audioPrefs.musicVol; musicGain.connect(actx.destination);
+          }
           if(actx.state === "suspended") actx.resume();
+          return true;
+        }catch(e){ return false; }
+      }
+      function applyAudioPrefs(){
+        if(actx && sfxGain) sfxGain.gain.setTargetAtTime(audioPrefs.sfxVol, actx.currentTime, .03);
+        if(actx && musicGain) musicGain.gain.setTargetAtTime(audioPrefs.musicVol, actx.currentTime, .03);
+      }
+      function beep(freq, dur, type, vol){
+        if(!audioPrefs.sfxOn || audioPrefs.sfxVol <= 0) return;
+        try{
+          if(!ensureAudio()) return;
           var o = actx.createOscillator(), g = actx.createGain();
           o.type = type || "sine"; o.frequency.value = freq;
+          // vol is the sound's own level; the bus gain applies the user's slider.
           g.gain.setValueAtTime(vol || .12, actx.currentTime);
           g.gain.exponentialRampToValueAtTime(.001, actx.currentTime + dur);
-          o.connect(g); g.connect(actx.destination);
+          o.connect(g); g.connect(sfxGain);
           o.start(); o.stop(actx.currentTime + dur);
         }catch(e){}
       }
-      function sndRoll(){ beep(300,.07,"square",.06); setTimeout(function(){beep(420,.07,"square",.06);},70); setTimeout(function(){beep(520,.09,"square",.06);},140); }
-      function sndStep(){ beep(660,.05,"sine",.07); }
+      // Short filtered-noise click — the building block of the dice rattle.
+      function noiseClick(when, dur, vol){
+        try{
+          var len = Math.max(1, Math.floor(actx.sampleRate * dur));
+          var buf = actx.createBuffer(1, len, actx.sampleRate);
+          var data = buf.getChannelData(0);
+          for(var i=0;i<len;i++) data[i] = (Math.random() * 2 - 1) * (1 - i/len);
+          var src = actx.createBufferSource(); src.buffer = buf;
+          var f = actx.createBiquadFilter(); f.type = "bandpass"; f.frequency.value = 1800 + Math.random() * 1400; f.Q.value = .8;
+          var g = actx.createGain(); g.gain.value = vol;
+          src.connect(f); f.connect(g); g.connect(sfxGain);
+          src.start(when);
+        }catch(e){}
+      }
+      function sndRoll(){
+        // Dice shake/rattle: a burst of quick clicks that slows as the dice
+        // settles, then one soft landing thud.
+        if(!audioPrefs.sfxOn || audioPrefs.sfxVol <= 0) return;
+        try{
+          if(!ensureAudio()) return;
+          var t0 = actx.currentTime + .01, t = t0;
+          var gaps = [.045,.05,.055,.065,.08,.1,.13];
+          for(var i=0;i<gaps.length;i++){ noiseClick(t, .03, .5); t += gaps[i]; }
+          setTimeout(function(){ beep(190,.09,"sine",.14); }, Math.max(0, (t - t0) * 1000));
+        }catch(e){
+          beep(300,.07,"square",.06); setTimeout(function(){beep(420,.07,"square",.06);},70); setTimeout(function(){beep(520,.09,"square",.06);},140);
+        }
+      }
+      function sndStep(){ beep(740,.045,"sine",.06); } // soft tick, one per token hop step
       function sndOut(){ beep(520,.09,"sine",.1); setTimeout(function(){beep(780,.12,"sine",.1);},80); }
       function sndCapture(){ beep(220,.16,"sawtooth",.1); setTimeout(function(){beep(150,.2,"sawtooth",.1);},90); }
       function sndHome(){ [523,659,784,1046].forEach(function(f,i){ setTimeout(function(){beep(f,.14,"sine",.1);}, i*90); }); }
       function sndWin(){ [523,659,784,1046,784,1046,1318].forEach(function(f,i){ setTimeout(function(){beep(f,.2,"triangle",.12);}, i*120); }); }
       function sndSix(){ [784,988,1175,1568].forEach(function(f,i){ setTimeout(function(){beep(f,.13,"triangle",.11);}, i*70); }); }
+      function sndTurn(){ beep(880,.07,"sine",.05); setTimeout(function(){beep(1175,.09,"sine",.05);},75); }
+
+      // ----- Background music: calm C-major pad + pluck loop (no files) -----
+      // Chords C – Am – F – G, ~3.6s each. A lookahead scheduler (250ms tick)
+      // queues each chord just before it is due; a single timer instance is
+      // guarded so re-entry can never stack two loops.
+      var MUSIC_CHORDS = [
+        { bass:130.81, pad:[261.63,329.63,392.00], pluck:[523.25,659.25,783.99,659.25] },
+        { bass:110.00, pad:[220.00,261.63,329.63], pluck:[440.00,523.25,659.25,523.25] },
+        { bass:174.61, pad:[349.23,440.00,523.25], pluck:[698.46,880.00,698.46,523.25] },
+        { bass:196.00, pad:[246.94,293.66,392.00], pluck:[587.33,783.99,987.77,783.99] }
+      ];
+      var MUSIC_CHORD_LEN = 3.6;
+      var musicTimer = null, musicNextTime = 0, musicChordIdx = 0, musicNodes = [];
+      function musicPad(freq, t, dur, peak){
+        var o = actx.createOscillator(), g = actx.createGain();
+        o.type = "sine"; o.frequency.value = freq;
+        g.gain.setValueAtTime(0, t);
+        g.gain.linearRampToValueAtTime(peak, t + .7);
+        g.gain.setValueAtTime(peak, t + dur - .8);
+        g.gain.linearRampToValueAtTime(0, t + dur);
+        o.connect(g); g.connect(musicGain);
+        o.start(t); o.stop(t + dur + .05);
+        musicNodes.push(o);
+      }
+      function musicPluck(freq, t){
+        var o = actx.createOscillator(), g = actx.createGain();
+        o.type = "triangle"; o.frequency.value = freq;
+        g.gain.setValueAtTime(.16, t);
+        g.gain.exponentialRampToValueAtTime(.001, t + .55);
+        o.connect(g); g.connect(musicGain);
+        o.start(t); o.stop(t + .6);
+        musicNodes.push(o);
+      }
+      function scheduleMusicChord(idx, t){
+        var ch = MUSIC_CHORDS[idx], dur = MUSIC_CHORD_LEN;
+        musicPad(ch.bass, t, dur, .11);
+        ch.pad.forEach(function(f){ musicPad(f, t, dur, .05); });
+        for(var i=0;i<4;i++) musicPluck(ch.pluck[i], t + .45 + i * .9);
+      }
+      function musicTick(){
+        if(!actx) return;
+        while(musicNextTime < actx.currentTime + .7){
+          scheduleMusicChord(musicChordIdx, Math.max(musicNextTime, actx.currentTime + .05));
+          musicNextTime += MUSIC_CHORD_LEN;
+          musicChordIdx = (musicChordIdx + 1) % MUSIC_CHORDS.length;
+        }
+        // Drop finished oscillators so the node list stays tiny.
+        if(musicNodes.length > 60) musicNodes = musicNodes.slice(-20);
+      }
+      function startMusic(){
+        if(musicTimer) return; // single loop instance — never overlap
+        if(!audioPrefs.musicOn || audioPrefs.musicVol <= 0) return;
+        if(!ensureAudio()) return;
+        musicChordIdx = 0;
+        musicNextTime = actx.currentTime + .08;
+        musicTick();
+        musicTimer = setInterval(musicTick, 250);
+      }
+      function stopMusic(){
+        if(musicTimer){ clearInterval(musicTimer); musicTimer = null; }
+        musicNodes.forEach(function(o){ try{ o.stop(); }catch(e){} });
+        musicNodes = [];
+      }
+      function syncMusic(){
+        if(audioPrefs.musicOn && audioPrefs.musicVol > 0 && audioUnlocked) startMusic();
+        else stopMusic();
+        applyAudioPrefs();
+      }
+      // Browsers block audio before a user gesture: start everything on the
+      // first pointer/key interaction, exactly once.
+      function unlockAudio(){
+        if(audioUnlocked) { if(actx && actx.state === "suspended") actx.resume(); return; }
+        audioUnlocked = true;
+        if(ensureAudio()) syncMusic();
+      }
+      document.addEventListener("pointerdown", unlockAudio);
+      document.addEventListener("keydown", unlockAudio);
+      document.addEventListener("touchstart", unlockAudio, { passive: true });
 
       function toast(msg, ms){
         toastEl.textContent = msg; toastEl.classList.add("show");
         clearTimeout(toast._t);
         toast._t = setTimeout(function(){ toastEl.classList.remove("show"); }, ms || 2200);
       }
-      function setStatus(msg){ statusEl.textContent = msg; }
+      function setStatus(msg){ statusEl.textContent = msg; updateTurnLabel(); }
 
       // ---------- Board construction ----------
       // View rotation (display only — game logic coordinates are unchanged):
@@ -836,9 +1193,11 @@
       function buildBoard(){
         boardEl.innerHTML = "";
         // yards
-        PLAYERS.forEach(function(p){
+        var activePis = {};
+        config.forEach(function(cp2){ activePis[cp2.pi] = true; });
+        PLAYERS.forEach(function(p, piIdx){
           var y = document.createElement("div");
-          y.className = "yard";
+          y.className = "yard" + (activePis[piIdx] ? "" : " yard-off");
           y.style.left = (p.yard[0] * 100/15) + "%"; y.style.top = ((9 - p.yard[1]) * 100/15) + "%";
           y.style.width = "40%"; y.style.height = "40%"; y.style.background = p.color;
           var inner = document.createElement("div"); inner.className = "yard-inner";
@@ -904,8 +1263,17 @@
       }
 
       // ---------- Positioning ----------
+      // Every home-column cell of every player, as "row,col" keys — used by
+      // the render guard below.
+      var HOME_CELL_KEYS = {};
+      PLAYERS.forEach(function(pp){ pp.home.forEach(function(rc){ HOME_CELL_KEYS[rc[0] + "," + rc[1]] = true; }); });
       function xyFor(slot, ti, prog){
         var cp = config[slot], p = PLAYERS[cp.pi];
+        // Sanity clamp: a corrupted/out-of-range progress can never render.
+        if(typeof prog !== "number" || isNaN(prog)) prog = -1;
+        if(prog < -1) prog = -1;
+        if(prog > 56) prog = 56;
+        prog = Math.floor(prog);
         if(prog === -1){ var s = p.spots[ti]; return [s[0] + .5, s[1] + .5]; }
         if(prog >= 0 && prog <= 50){ var g = (p.start + prog) % 52; return [PATH[g][0] + .5, PATH[g][1] + .5]; }
         if(prog >= 51 && prog <= 55){ var h = p.home[prog - 51]; return [h[0] + .5, h[1] + .5]; }
@@ -962,6 +1330,19 @@
               r += offs[idx % 4][0]; c += offs[idx % 4][1];
               el.classList.add("small");
             } else el.classList.remove("small");
+            // GUARD: if this token is not logically in its home stretch, its
+            // painted cell must not be any player's home-column cell. The
+            // track/yard/finish branches of xyFor can never produce one, so
+            // if a bad coordinate ever slips through, fall back to the
+            // token's true track/yard position instead of painting it there.
+            var progNow = tokens[slot][ti];
+            if(!(progNow >= 51 && progNow <= 55)){
+              var cellKey = Math.floor(xy[0]) + "," + Math.floor(xy[1]);
+              if(HOME_CELL_KEYS[cellKey]){
+                var safeXY = xyFor(slot, ti, progNow >= 0 && progNow <= 50 ? progNow : -1);
+                r = safeXY[0]; c = safeXY[1];
+              }
+            }
             var dcell = dispCell(Math.floor(r), Math.floor(c));
             el.style.left = ((dcell[1] + (r - Math.floor(r))) * 100/15) + "%";
             el.style.top = ((dcell[0] + (1 - (c - Math.floor(c)))) * 100/15) + "%";
@@ -979,13 +1360,20 @@
       // ---------- Dice face ----------
       var PIPS = {1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
       function drawDice(v){
-        currentFace = v || 6;
+        currentFace = v || 0;
         diceEl.innerHTML = "";
         diceEl.classList.toggle("six", v === 6);
-        for(var i=0;i<9;i++){
-          var pip = document.createElement("div");
-          pip.className = "pip" + (PIPS[v] && PIPS[v].indexOf(i) >= 0 ? " on" : "");
-          diceEl.appendChild(pip);
+        diceEl.classList.toggle("neutral", !v);
+        if(!v){
+          var nf = document.createElement("span");
+          nf.className = "neutral-face"; nf.textContent = "👑"; nf.setAttribute("aria-hidden","true");
+          diceEl.appendChild(nf);
+        } else {
+          for(var i=0;i<9;i++){
+            var pip = document.createElement("div");
+            pip.className = "pip" + (PIPS[v] && PIPS[v].indexOf(i) >= 0 ? " on" : "");
+            diceEl.appendChild(pip);
+          }
         }
         paintPodDice();
       }
@@ -994,12 +1382,21 @@
         Object.keys(podDiceEls).forEach(function(k){
           var slot = parseInt(k, 10), el = podDiceEls[k];
           var isCur = slot === turn && phase !== "over";
-          var v = isCur ? (currentFace || lastDice[slot] || 1) : (lastDice[slot] || 1);
+          // Neutral face until this player has actually rolled in this game:
+          // lastDice[slot] stays 0 before their first roll, so show the crown.
+          var v = isCur ? (currentFace || lastDice[slot] || 0) : (lastDice[slot] || 0);
           el.innerHTML = "";
-          for(var i=0;i<9;i++){
-            var pip = document.createElement("div");
-            pip.className = "pip" + (PIPS[v] && PIPS[v].indexOf(i) >= 0 ? " on" : "");
-            el.appendChild(pip);
+          el.classList.toggle("neutral", !v);
+          if(!v){
+            var nf2 = document.createElement("span");
+            nf2.className = "neutral-face"; nf2.textContent = "👑"; nf2.setAttribute("aria-hidden","true");
+            el.appendChild(nf2);
+          } else {
+            for(var i=0;i<9;i++){
+              var pip = document.createElement("div");
+              pip.className = "pip" + (PIPS[v] && PIPS[v].indexOf(i) >= 0 ? " on" : "");
+              el.appendChild(pip);
+            }
           }
           el.classList.toggle("dim", !isCur);
           el.classList.toggle("six", v === 6);
@@ -1008,7 +1405,7 @@
           el.classList.toggle("landed", isCur && diceEl.classList.contains("landed"));
         });
       }
-      drawDice(6);
+      drawDice(0);
 
       // ---------- Player pods (around the board) ----------
       function badgeFor(cp, slot){
@@ -1033,7 +1430,7 @@
         var medal = finished[slot] ? rankMedalFor(slot) : "";
         pod.innerHTML =
           (medal ? '<span class="rank-badge" aria-label="Finished ' + ordinal(ranks.indexOf(slot) + 1) + '">' + medal + '</span>' : '') +
-          '<div class="avatar" style="background:' + p.color + '30">' + AVATARS[p.key] + '</div>' +
+          '<div class="avatar avatar-letter" style="background:radial-gradient(circle at 35% 30%, ' + p.color + ' 0%, ' + p.dark + ' 130%)">' + escapeHtml((cp.name || "?").trim().charAt(0).toUpperCase() || "?") + (cp.type === "cpu" ? '<span class="cpu-chip">CPU</span>' : '') + '</div>' +
           '<div class="pinfo">' +
             '<div class="pname">' + escapeHtml(cp.name) + (showDisc ? " 📴" : "") + '</div>' +
             '<div class="pmeta"><span class="badge ' + badge.cls + '">' + (finished[slot] ? ordinal(ranks.indexOf(slot) + 1).toUpperCase() + " PLACE" : badge.text) + '</span>' +
@@ -1078,7 +1475,7 @@
         if(cp){
           $("turnDot").style.background = PLAYERS[cp.pi].color;
           var pillDot = $("pillDot"); if(pillDot) pillDot.style.background = PLAYERS[cp.pi].color;
-          $("turnName").textContent = phase === "over" ? "Game over" : (online && turn === mySlot ? "Your turn 🎲" : cp.name + (cp.type === "cpu" ? " (Computer)" : "") + "'s turn");
+          updateTurnLabel();
         }
         // Vibrate briefly when an online turn BECOMES mine (transition only —
         // renderStrip runs many times per turn, so dedupe on the turn change).
@@ -1265,6 +1662,34 @@
       function escapeHtml(s){
         return String(s).replace(/[&<>"']/g, function(ch){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]; });
       }
+      // ----- Single source of truth for turn UI -----
+      // The status pill, the bottom turn bar and the pod highlights all read
+      // the SAME state through these helpers, and setStatus() refreshes the
+      // turn label in the same frame — so no indicator can lag a move behind.
+      function isYouSlot(slot){
+        if(online) return slot === mySlot;
+        var cp = config[slot];
+        return !!cp && cp.type === "human" && (slot === 0 || cp.name === "You");
+      }
+      function turnLabelFor(slot){
+        if(phase === "over") return "Game over";
+        var cp = config[slot]; if(!cp) return "—";
+        if(isYouSlot(slot)) return "Your turn 🎲";
+        return cp.name + (cp.type === "cpu" ? " (Computer)" : "") + "'s turn";
+      }
+      function turnStatusText(){
+        var cp = config[turn]; if(!cp) return "";
+        if(isYouSlot(turn)) return "Your turn — tap Roll (or the dice)! 🎲";
+        if(cp.type === "cpu") return cp.name + "'s turn — computer is thinking…";
+        if(online) return cp.name + "'s turn — waiting for them to play…";
+        return cp.name + "'s turn — tap Roll (or the dice).";
+      }
+      function updateTurnLabel(){
+        var cp = config[turn]; if(!cp) return;
+        var td = $("turnDot"); if(td) td.style.background = PLAYERS[cp.pi].color;
+        var pd2 = $("pillDot"); if(pd2) pd2.style.background = PLAYERS[cp.pi].color;
+        var tn = $("turnName"); if(tn) tn.textContent = turnLabelFor(turn);
+      }
 
       // ---------- Game flow ----------
       function current(){ return config[turn]; }
@@ -1397,7 +1822,7 @@
         paintPodDice();
         // Ease-out tumble: faces change fast at first, then settle; the dice
         // lands with a small bounce. Total ≈ 0.75s, button locked throughout.
-        var delays = [55, 55, 65, 78, 92, 110, 132, 158], step = 0;
+        var delays = [42, 42, 48, 55, 65, 78, 92, 110, 130, 155], step = 0;
         (function tumble(){
           if(step < delays.length){
             drawDice(1 + Math.floor(Math.random()*6));
@@ -1471,6 +1896,10 @@
         doMove(ti);
       }
       function doMove(ti){
+        var slot0 = turn, from0 = tokens[slot0] && tokens[slot0][ti];
+        if(from0 === 56) return;                                   // already home
+        if(from0 === -1 && diceVal !== 6) return;                  // yard exit needs a 6
+        if(typeof from0 === "number" && from0 >= 0 && from0 + diceVal > 56) return; // exact finish only
         clearMovable();
         phase = "anim"; busy = true;
         var slot = turn, cp = current(), p = PLAYERS[cp.pi];
@@ -1484,7 +1913,7 @@
         var target = from + diceVal, step = from;
         // Hop cell-by-cell; longer moves step a little faster so the whole
         // move animation stays under ~0.9s.
-        var stepMs = diceVal >= 5 ? 125 : diceVal >= 3 ? 150 : 170;
+        var stepMs = diceVal >= 5 ? 150 : diceVal >= 3 ? 180 : 205;
         var hopEl = tokenEls[slot][ti];
         if(hopEl){ hopEl.classList.add("hopping"); hopEl.style.animationDuration = (stepMs * 2) + "ms"; }
         var iv = setInterval(function(){
@@ -1588,10 +2017,7 @@
         renderStrip(); renderTokens();
         updateRollBtn();
         ensureTurnTimer._turn = null; startTurnTimer();
-        var cp = current();
-        if(online && turn === mySlot) setStatus("Your turn — tap Roll (or the dice)! 🎲");
-        else if(online && cp.type !== "cpu") setStatus(cp.name + "'s turn — waiting for them to play…");
-        else setStatus(cp.name + "'s turn — " + (cp.type === "human" ? "tap Roll (or the dice)." : "computer is thinking…"));
+        setStatus(turnStatusText());
         if(cp.type === "cpu") setTimeout(cpuRoll, 750);
       }
       function updateRollBtn(){
@@ -1678,6 +2104,31 @@
         var first = config[ranks[0]];
         $("winTitle").textContent = first.name + " wins! 🏆";
         $("winSub").textContent = config.length > 2 ? "Final standings — everyone raced to the end!" : "Final standings";
+        // Podium: 2nd left, 1st centre-tallest with the trophy, 3rd right.
+        var podiumEl = $("podium");
+        if(podiumEl){
+          podiumEl.innerHTML = "";
+          var dispR = ranks.slice();
+          config.forEach(function(_, sx){ if(dispR.indexOf(sx) < 0) dispR.push(sx); });
+          var cols = [
+            { slot: dispR[1], cls: "second", medal: "🥈", block: "2" },
+            { slot: dispR[0], cls: "first", medal: "🥇", block: "1" },
+            { slot: dispR[2], cls: "third", medal: "🥉", block: "3" }
+          ];
+          cols.forEach(function(col){
+            if(typeof col.slot !== "number" || !config[col.slot]) return;
+            var cpw = config[col.slot], pw = PLAYERS[cpw.pi];
+            var d = document.createElement("div");
+            d.className = "podium-col " + col.cls;
+            d.innerHTML =
+              '<div class="p-avatar" style="background:radial-gradient(circle at 35% 30%, ' + pw.color + ' 0%, ' + pw.dark + ' 130%)">' + escapeHtml((cpw.name || "?").trim().charAt(0).toUpperCase() || "?") + '</div>' +
+              '<div class="p-medal">' + (col.cls === "first" ? "🏆" : col.medal) + '</div>' +
+              '<div class="p-pname">' + escapeHtml(cpw.name) + '</div>' +
+              '<div class="p-block">' + col.block + '</div>';
+            podiumEl.appendChild(d);
+          });
+        }
+        recordWinIfNeeded();
         var list = $("rankList"); list.innerHTML = "";
         var medals = ["🥇","🥈","🥉","4️⃣"];
         // Full standings in rank order; any slot missing from ranks
@@ -1776,6 +2227,7 @@
         if(active.length < 2){ $("setupErr").textContent = "Pick at least 2 players to start a match."; return; }
         if(active.every(function(a){ return a.type === "cpu"; })){ $("setupErr").textContent = "At least one player must be Human."; return; }
         $("setupErr").textContent = "";
+        statsCountedGame = false; recordGameStart();
         var rbl = $("reactionBar"); if(rbl) rbl.hidden = true; // no reactions in local pass-and-play
         var gcb3 = $("gameChatBtn"); if(gcb3) gcb3.hidden = true; // no chat in local pass-and-play
         vibrateLastTurn = -1;
@@ -1788,9 +2240,9 @@
         $("newGameBtn").style.display = "none";
         $("winOverlay").classList.remove("show");
         buildBoard();
-        drawDice(6);
+        drawDice(0);
         renderTokens(); renderStrip(); updateRollBtn();
-        setStatus(current().name + "'s turn — tap Roll (or the dice) to begin.");
+        setStatus(turnStatusText());
         if(current().type === "cpu") setTimeout(cpuRoll, 800);
         window.scrollTo({ top:0, behavior:"smooth" });
       }
@@ -1811,11 +2263,12 @@
       diceEl.addEventListener("click", rollDice);
       diceEl.addEventListener("keydown", function(e){ if(e.key === "Enter" || e.key === " "){ e.preventDefault(); rollDice(); } });
       function restartLocalMatch(){
+        statsCountedGame = false; recordGameStart();
         lastDice = config.map(function(){ return 0; });
         tokens = config.map(function(){ return [-1,-1,-1,-1]; });
         turn = 0; diceVal = 0; phase = "roll"; sixStreak = 0; ranks = []; finished = {}; busy = false;
-        drawDice(6); renderTokens(); renderStrip(); updateRollBtn();
-        setStatus(current().name + "'s turn — fresh match, tap Roll!");
+        drawDice(0); renderTokens(); renderStrip(); updateRollBtn();
+        setStatus(turnStatusText() + " Fresh match!");
         toast("New match started");
         if(current().type === "cpu") setTimeout(cpuRoll, 800);
       }
@@ -1840,11 +2293,67 @@
         restartLocalMatch();
       });
       $("winSetupBtn").addEventListener("click", backToSetup);
-      $("soundBtn").addEventListener("click", function(){
-        soundOn = !soundOn;
-        this.textContent = soundOn ? "🔊 Sound" : "🔇 Muted";
-        if(soundOn) sndStep();
+      // ----- Sound settings panel -----
+      function anythingAudible(){
+        return (audioPrefs.musicOn && audioPrefs.musicVol > 0) || (audioPrefs.sfxOn && audioPrefs.sfxVol > 0);
+      }
+      function paintSoundUI(){
+        var btn = $("soundBtn");
+        if(btn) btn.textContent = anythingAudible() ? "🔊 Sound" : "🔇 Muted";
+        var mt = $("musicToggle"), st = $("sfxToggle");
+        if(mt) mt.setAttribute("aria-checked", audioPrefs.musicOn ? "true" : "false");
+        if(st) st.setAttribute("aria-checked", audioPrefs.sfxOn ? "true" : "false");
+        var mv = $("musicVol"), sv = $("sfxVol");
+        if(mv) mv.value = String(Math.round(audioPrefs.musicVol * 100));
+        if(sv) sv.value = String(Math.round(audioPrefs.sfxVol * 100));
+        var mvo = $("musicVolOut"), svo = $("sfxVolOut");
+        if(mvo) mvo.textContent = Math.round(audioPrefs.musicVol * 100) + "%";
+        if(svo) svo.textContent = Math.round(audioPrefs.sfxVol * 100) + "%";
+      }
+      function setSoundPanel(open){
+        var panel = $("soundPanel"), btn = $("soundBtn");
+        if(!panel || !btn) return;
+        panel.hidden = !open;
+        btn.setAttribute("aria-expanded", open ? "true" : "false");
+      }
+      function toggleSoundPanel(){
+        var panel = $("soundPanel");
+        setSoundPanel(panel ? panel.hidden : true);
+      }
+      $("soundBtn").addEventListener("click", function(e){
+        e.stopPropagation();
+        unlockAudio();
+        toggleSoundPanel();
       });
+      (function wireSoundPanel(){
+        var panel = $("soundPanel"); if(!panel) return;
+        $("musicToggle").addEventListener("click", function(){
+          audioPrefs.musicOn = !audioPrefs.musicOn;
+          saveAudioPrefs(); paintSoundUI(); syncMusic();
+          if(audioPrefs.musicOn) toast("🎵 Music on");
+        });
+        $("sfxToggle").addEventListener("click", function(){
+          audioPrefs.sfxOn = !audioPrefs.sfxOn;
+          saveAudioPrefs(); paintSoundUI(); applyAudioPrefs();
+          if(audioPrefs.sfxOn) sndStep();
+        });
+        $("musicVol").addEventListener("input", function(){
+          audioPrefs.musicVol = (parseInt(this.value, 10) || 0) / 100;
+          saveAudioPrefs(); paintSoundUI(); syncMusic();
+        });
+        $("sfxVol").addEventListener("input", function(){
+          audioPrefs.sfxVol = (parseInt(this.value, 10) || 0) / 100;
+          saveAudioPrefs(); paintSoundUI(); applyAudioPrefs();
+        });
+        $("sfxVol").addEventListener("change", function(){ if(audioPrefs.sfxOn && audioPrefs.sfxVol > 0) sndStep(); });
+        $("soundPanelClose").addEventListener("click", function(){ setSoundPanel(false); });
+        panel.addEventListener("click", function(e){ e.stopPropagation(); });
+        document.addEventListener("click", function(e){
+          if(!panel.hidden && !panel.contains(e.target)) setSoundPanel(false);
+        });
+        document.addEventListener("keydown", function(e){ if(e.key === "Escape") setSoundPanel(false); });
+        paintSoundUI();
+      })();
 
       // ---------- Online multiplayer (Firebase Realtime Database) ----------
       var firebaseConfig = {
@@ -1921,8 +2430,7 @@
       function applyGameStatus(){
         var cp = config[turn]; if(!cp) return;
         if(phase === "move") setStatus(cp.name + " rolled " + diceVal + " — moving…");
-        else if(turn === mySlot) setStatus("Your turn — tap Roll (or the dice)! 🎲");
-        else setStatus(cp.name + "'s turn — waiting for their roll…");
+        else setStatus(turnStatusText());
       }
       function maybeDriveCpu(){
         if(online && phase === "roll" && config[turn] && config[turn].type === "cpu" && mySlot === cpuDriverSlot()){
@@ -2244,6 +2752,7 @@
           }
           if(cfg.length < 2) return;
           buildConfigFromRoom(cfg, room.hostCid);
+          statsCountedGame = false; recordGameStart();
           tokens = config.map(function(){ return [-1,-1,-1,-1]; });
           turn = 0; diceVal = 0; phase = "roll"; sixStreak = 0; ranks = []; finished = {}; busy = false;
           roomRef.update({
@@ -2258,6 +2767,7 @@
       }
       function startOnlineGameFromRoom(room){
         buildConfigFromRoom(room.config, room.hostCid);
+        if(!statsCountedGame) recordGameStart();
         var g = room.game || {};
         tokens = normalizeTokens(g.tokens);
         turn = g.turn || 0; diceVal = g.dice || 0; phase = g.phase || "roll"; sixStreak = g.six || 0;
@@ -2286,7 +2796,7 @@
         $("mySeatLabel").textContent = "You are " + PLAYERS[mySeat].name;
         $("mySeatDot").style.background = PLAYERS[mySeat].color;
         buildBoard();
-        drawDice(diceVal || 6);
+        drawDice(diceVal || 0);
         renderTokens(); renderStrip(); updateRollBtn();
         ensureTurnTimer._turn = null; startTurnTimer(); ensureAwayTicker();
         if(roomRef && !gameListenerOn){
@@ -2308,7 +2818,7 @@
         ranks = g.ranks || []; finished = {};
         var fin = g.finished || [];
         for(var i=0;i<config.length;i++){ if(fin[i]) finished[i] = true; }
-        drawDice(diceVal || 6);
+        drawDice(diceVal || 0);
         // A capture made on another device: burst on that cell on this screen
         // too, and let the captured token slide home instead of teleporting.
         // (Visual only — the synced state itself is untouched.)
@@ -2368,7 +2878,7 @@
         tokens = config.map(function(){ return [-1,-1,-1,-1]; });
         turn = 0; diceVal = 0; phase = "roll"; sixStreak = 0; ranks = []; finished = {}; busy = false;
         $("winOverlay").classList.remove("show");
-        drawDice(6); renderTokens(); renderStrip(); updateRollBtn();
+        drawDice(0); renderTokens(); renderStrip(); updateRollBtn();
         if(roomRef) roomRef.update({ status: "playing" });
         pushState();
         applyGameStatus();
@@ -2621,6 +3131,54 @@
       checkSavedRejoin();
 
       renderSetupRows();
+      // ---------- My record (local stats, this device only) ----------
+      var STATS_KEY = "ludo_stats_v1";
+      var statsCountedGame = false, statsCountedWin = false;
+      function loadStats(){
+        try{ var o = JSON.parse(localStorage.getItem(STATS_KEY) || "null"); if(o && typeof o.games === "number" && typeof o.wins === "number") return o; }catch(e){}
+        return { games: 0, wins: 0 };
+      }
+      function saveStats(st){ try{ localStorage.setItem(STATS_KEY, JSON.stringify(st)); }catch(e){} }
+      function renderStats(){
+        var el = $("statsText"); if(!el) return;
+        var st = loadStats();
+        el.textContent = "🏆 My record — Games: " + st.games + " · Wins: " + st.wins;
+      }
+      function recordGameStart(){
+        if(statsCountedGame) return;
+        statsCountedGame = true; statsCountedWin = false;
+        var st = loadStats(); st.games++; saveStats(st); renderStats();
+      }
+      function recordWinIfNeeded(){
+        if(statsCountedWin || !ranks.length) return;
+        var winnerSlot = ranks[0], wcp = config[winnerSlot]; if(!wcp) return;
+        var mine = online ? (winnerSlot === mySlot) : (wcp.type === "human");
+        if(!mine) return;
+        statsCountedWin = true;
+        var st = loadStats(); st.wins++; saveStats(st); renderStats();
+      }
+      var statsResetBtn = $("statsResetBtn");
+      if(statsResetBtn){
+        statsResetBtn.addEventListener("click", function(){
+          if(!statsResetBtn.classList.contains("confirm")){
+            statsResetBtn.classList.add("confirm");
+            statsResetBtn.textContent = "Tap again to confirm reset";
+            setTimeout(function(){ statsResetBtn.classList.remove("confirm"); statsResetBtn.textContent = "reset"; }, 3000);
+            return;
+          }
+          saveStats({ games: 0, wins: 0 });
+          statsResetBtn.classList.remove("confirm");
+          statsResetBtn.textContent = "reset";
+          renderStats();
+          toast("Record reset — fresh start! 🏆");
+        });
+      }
+      renderStats();
+      // ---------- Splash (once per page load, ~1s) ----------
+      setTimeout(function(){
+        var sp = $("splash"); if(sp) sp.classList.add("hide");
+        setTimeout(function(){ var sp2 = $("splash"); if(sp2) sp2.remove(); }, 600);
+      }, 1000);
     })();
     </script>
   </body>
