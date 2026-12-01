@@ -4,7 +4,14 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-    <link rel="icon" href="data:," />
+    <meta name="theme-color" content="#070f2b" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Ludo Royal" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%F0%9F%91%91%3C/text%3E%3C/svg%3E" />
+    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%23070f2b%22/%3E%3Ctext x=%2250%22 y=%22.72em%22 font-size=%2262%22 text-anchor=%22middle%22%3E%F0%9F%91%91%3C/text%3E%3C/svg%3E" />
+    <link rel="manifest" href="data:application/manifest+json;base64,eyJuYW1lIjoiTHVkbyBSb3lhbCIsInNob3J0X25hbWUiOiJMdWRvIFJveWFsIiwiZGVzY3JpcHRpb24iOiJMdWRvIFJveWFsIC0gT25saW5lICYgRnJpZW5kcyBFZGl0aW9uIiwic3RhcnRfdXJsIjoiLiIsInNjb3BlIjoiLiIsImRpc3BsYXkiOiJzdGFuZGFsb25lIiwib3JpZW50YXRpb24iOiJwb3J0cmFpdCIsImJhY2tncm91bmRfY29sb3IiOiIjMDcwZjJiIiwidGhlbWVfY29sb3IiOiIjMDcwZjJiIiwiaWNvbnMiOlt7InNyYyI6ImRhdGE6aW1hZ2Uvc3ZnK3htbCwlM0NzdmcgeG1sbnM9J2h0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnJyB2aWV3Qm94PScwIDAgMTAwIDEwMCclM0UlM0N0ZXh0IHk9Jy45ZW0nIGZvbnQtc2l6ZT0nOTAnJTNFJUYwJTlGJTkxJTkxJTNDL3RleHQlM0UlM0Mvc3ZnJTNFIiwic2l6ZXMiOiJhbnkiLCJ0eXBlIjoiaW1hZ2Uvc3ZnK3htbCIsInB1cnBvc2UiOiJhbnkifV19" />
     <title>Ludo Game</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -357,8 +364,90 @@
         font:inherit; font-weight:700; background:rgba(7,15,43,.65); color:#f8fafc; min-height:40px;
       }
       .lrow .lname-save{ flex:0 0 auto; min-height:40px; padding:6px 12px; font-size:.88rem; border-radius:9px; }
+      /* ---------- Rejoin / Timer / Rematch ---------- */
+      .rejoin-banner{ border:2px solid #fde047; background:rgba(245,158,11,.16); border-radius:14px; padding:14px; margin-bottom:14px; }
+      .rejoin-banner h3{ margin:0 0 4px; font-size:1.05rem; color:#fde047; }
+      .rejoin-banner p{ margin:0 0 10px; color:#e0eaff; font-weight:600; font-size:.92rem; line-height:1.45; }
+      .rejoin-banner .online-row{ margin-bottom:0; }
+      .turn-timer-wrap{ margin:-2px 0 8px; background:rgba(10,20,56,.7); border:1px solid rgba(147,197,253,.22); border-radius:10px; padding:7px 10px; display:flex; align-items:center; gap:10px; }
+      .turn-timer-wrap[hidden]{ display:none !important; }
+      .rejoin-banner[hidden]{ display:none !important; }
+      .turn-timer-track{ flex:1 1 auto; height:9px; border-radius:99px; background:rgba(255,255,255,.14); overflow:hidden; }
+      .turn-timer-fill{ height:100%; width:100%; border-radius:99px; background:linear-gradient(90deg,#22c55e,#fde047); transition:width .25s linear; }
+      .turn-timer-fill.low{ background:linear-gradient(90deg,#ef4444,#f59e0b); }
+      .turn-timer-text{ font-weight:800; font-size:.85rem; color:#fde047; white-space:nowrap; min-width:74px; text-align:right; }
+      .away-note{ font-weight:700; color:#fcd34d; font-size:.9rem; }
+      /* ---------- Reactions (online only) ---------- */
+      .pod{ position:relative; }
+      .reaction-bar{
+        display:flex; flex-wrap:wrap; gap:7px; align-items:center; justify-content:center;
+        margin-top:8px; padding:8px 10px;
+        background:rgba(10,20,56,.85); border:1px solid rgba(147,197,253,.25); border-radius:12px;
+        box-shadow:0 6px 16px rgba(0,0,0,.3);
+      }
+      .reaction-bar[hidden]{ display:none !important; }
+      .reaction-bar .rb-label{ font-weight:800; font-size:.78rem; color:var(--muted); letter-spacing:.04em; margin-right:2px; }
+      .reaction-btn{
+        font-family:"Inter",sans-serif; cursor:pointer; border:1px solid rgba(147,197,253,.3);
+        background:rgba(30,58,138,.5); color:#f8fafc; border-radius:999px;
+        min-height:38px; min-width:42px; padding:5px 10px; font-size:1.15rem; line-height:1;
+        display:inline-flex; align-items:center; justify-content:center;
+        transition:transform .1s ease, background .15s ease, opacity .2s ease;
+      }
+      .reaction-btn:active{ transform:scale(.9); }
+      .reaction-btn.chip{ font-size:.82rem; font-weight:800; padding:5px 12px; }
+      .reaction-btn.cooling{ opacity:.35; pointer-events:none; }
+      .reaction-bubble{
+        position:absolute; left:50%; bottom:calc(100% + 5px); z-index:30; pointer-events:none;
+        transform:translateX(-50%) translateY(6px) scale(.8); opacity:0;
+        transition:opacity .25s ease, transform .25s ease;
+        background:linear-gradient(180deg, #fef3c7 0%, #fde047 100%); color:#1e1b4b;
+        border:2px solid #b45309; border-radius:14px; padding:5px 10px 4px;
+        box-shadow:0 8px 20px rgba(0,0,0,.45);
+        display:flex; flex-direction:column; align-items:center; max-width:150px;
+      }
+      .reaction-bubble::after{
+        content:""; position:absolute; top:100%; left:50%; transform:translateX(-50%);
+        border:6px solid transparent; border-top-color:#b45309; border-bottom:0;
+      }
+      .reaction-bubble.show{ transform:translateX(-50%) translateY(0) scale(1); opacity:1; }
+      .reaction-bubble .rb-text{ font-size:1.25rem; line-height:1.15; font-weight:800; white-space:nowrap; }
+      .reaction-bubble .rb-text.words{ font-size:.88rem; }
+      .reaction-bubble .rb-name{ font-size:.58rem; font-weight:800; letter-spacing:.03em; color:#92400e; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:140px; }
+      /* ---------- Rank badge on finished pods ---------- */
+      .pod .rank-badge{
+        position:absolute; top:-10px; left:-5px; z-index:4; font-size:1.15rem; line-height:1;
+        filter:drop-shadow(0 2px 4px rgba(0,0,0,.5));
+      }
+      .pod.mirrored .rank-badge{ left:auto; right:-5px; }
+      .pod.done{ border-color:rgba(253,224,71,.65); }
+      /* ---------- Mobile polish (phones ≤480px) ---------- */
+      @media (max-width:480px){
+        body{ overflow-x:hidden; }
+        .wrap{ padding:10px 6px 28px; max-width:100%; }
+        .pods{ gap:6px; }
+        .pods-top{ margin-bottom:6px; }
+        .pods-bottom{ margin-top:6px; }
+        .pod{ padding:5px 6px; gap:5px; border-radius:11px; border-width:1.5px; }
+        .pod .avatar{ width:28px; height:28px; font-size:.95rem; border-radius:8px; }
+        .pod .pname{ font-size:.76rem; }
+        .pod .pmeta{ gap:5px; margin-top:3px; }
+        .pod .badge{ font-size:.52rem; padding:2px 5px; }
+        .pod .pdot2{ width:7px; height:7px; }
+        .pod-dice{ width:36px; height:36px; padding:5px; border-radius:9px; border-width:1.5px; box-shadow:0 3px 0 #b45309, 0 4px 10px rgba(0,0,0,.3); }
+        .board-frame{ padding:4px; border-radius:14px; }
+        .status-pill{ padding:8px 10px; font-size:.9rem; margin-bottom:6px; }
+        .turn-timer-wrap{ margin-bottom:6px; padding:6px 8px; }
+        .dicebar{ padding:10px; gap:10px; margin-top:8px; }
+        .roll-btn{ padding:11px 16px; }
+        .reaction-bar{ gap:6px; padding:7px 8px; margin-top:6px; }
+        .reaction-btn{ min-height:36px; min-width:38px; padding:4px 8px; font-size:1.05rem; }
+        .reaction-btn.chip{ font-size:.78rem; padding:4px 10px; }
+        .onlinebar{ padding:8px 10px; font-size:.88rem; gap:6px 10px; }
+      }
       @media (prefers-reduced-motion: reduce){
         .token.movable, .pchip.turn, .dice.rolling, .dice.can-roll{ animation:none; }
+        .reaction-bubble{ transition:none; }
       }
     </style>
   </head>
@@ -374,6 +463,14 @@
 
       <!-- SETUP -->
       <section class="card setup" id="setupCard">
+        <div class="rejoin-banner" id="rejoinBanner" hidden>
+          <h3>👋 Your seat is waiting!</h3>
+          <p id="rejoinText">You were in an online game that is still going on. Your seat, colour and tokens are saved for a short time.</p>
+          <div class="online-row">
+            <button class="btn btn-main" id="rejoinBtn" type="button">↩ Rejoin your seat</button>
+            <button class="btn btn-line" id="rejoinDismissBtn" type="button">Not now</button>
+          </div>
+        </div>
         <h1>Set up your match</h1>
         <p class="sub">Play with friends on this device (pass &amp; play), against the computer, or a mix of both.</p>
         <div class="online-box">
@@ -459,11 +556,22 @@
         </div>
         <div class="players" id="playersStrip"></div>
         <div class="status-pill" id="statusPill"><span class="pill-dot" id="pillDot"></span><span id="statusText">Tap Roll to start.</span></div>
+        <div class="turn-timer-wrap" id="turnTimerWrap" hidden><span aria-hidden="true">⏱️</span><div class="turn-timer-track"><div class="turn-timer-fill" id="turnTimerFill"></div></div><span class="turn-timer-text" id="turnTimerText">30s left</span></div>
         <div class="pods pods-top" id="podsTop"></div>
         <div class="board-frame">
           <div class="board" id="board"></div>
         </div>
         <div class="pods pods-bottom" id="podsBottom"></div>
+        <div class="reaction-bar" id="reactionBar" hidden aria-label="Quick reactions — send an emoji to everyone in the room">
+          <span class="rb-label">REACT</span>
+          <button class="reaction-btn" type="button" data-reaction="😂" aria-label="Send laughing reaction">😂</button>
+          <button class="reaction-btn" type="button" data-reaction="🔥" aria-label="Send fire reaction">🔥</button>
+          <button class="reaction-btn" type="button" data-reaction="😱" aria-label="Send shocked reaction">😱</button>
+          <button class="reaction-btn" type="button" data-reaction="👏" aria-label="Send clap reaction">👏</button>
+          <button class="reaction-btn chip" type="button" data-reaction="Nice!">Nice!</button>
+          <button class="reaction-btn chip" type="button" data-reaction="Oops!">Oops!</button>
+          <button class="reaction-btn chip" type="button" data-reaction="GG!">GG!</button>
+        </div>
         <div class="dicebar">
           <div class="dice" id="dice" role="button" aria-label="Dice — tap to roll" tabindex="0"></div>
           <div class="dice-info">
@@ -485,6 +593,8 @@
         <h2 id="winTitle">Winner!</h2>
         <p id="winSub"></p>
         <div class="rank-list" id="rankList"></div>
+        <button class="btn btn-main" id="rematchBtn" type="button" style="width:100%; min-height:52px; display:none;">🔁 Rematch — back to lobby</button>
+        <p id="rematchHint" style="display:none; margin:0 0 12px;"></p>
         <button class="btn btn-main" id="playAgainBtn" type="button" style="width:100%; min-height:52px;">▶ Play again</button>
         <button class="btn btn-ghost" id="winSetupBtn" type="button" style="width:100%; margin-top:8px; color:var(--card-ink); border-color:var(--line); background:transparent;">⚙ Change players</button>
       </div>
@@ -535,6 +645,25 @@
       var currentFace = 6;      // face currently shown on the active dice
       var lastDice = [];        // config slot -> last value that player rolled (0 = none yet)
       var AVATARS = { red:"👑", green:"🦁", yellow:"🐯", blue:"🦅" };
+      // ----- Turn timer (online only, 30s) -----
+      var TURN_SECONDS = 30, GRACE_SECONDS = 90;
+      var timerDeadline = 0, timerInterval = null, timerPaused = false, timerRemainingMs = 0;
+      var timerTurnKey = "", autoMovePending = false, forceDrive = false;
+      // ----- Reconnect / away -----
+      var seatLeft = {};        // config slot -> true if player left intentionally (Leave button)
+      var seatWasConnected = {}; // config slot -> previous connected value (to spot returns)
+      var awaySince = {};       // config slot -> Date.now() when disconnect was first seen
+      var awayTicker = null;
+      var pendingRejoin = null; // {code, seat, token, name} loaded from localStorage
+      // ----- Reactions (online only) + turn vibrate + pod elements -----
+      var podEls = {};          // config slot -> pod element
+      var activeReactions = {}; // config slot -> {name, text, until}
+      var lastReactionAt = 0, reactionsRef = null, reactionListenerOn = false;
+      var REACTION_TEXTS = ["😂","🔥","😱","👏","Nice!","Oops!","GG!"];
+      var vibrateLastTurn = -1; // last turn slot seen, for my-turn vibration
+      var RANK_MEDALS = ["🥇","🥈","🥉","4️⃣"];
+      function ordinal(n){ return n + (n === 1 ? "st" : n === 2 ? "nd" : n === 3 ? "rd" : "th"); }
+      function rankMedalFor(slot){ var i = ranks.indexOf(slot); return i >= 0 ? (RANK_MEDALS[i] || "🏆") : ""; }
 
       // ---------- DOM ----------
       var $ = function(id){ return document.getElementById(id); };
@@ -741,20 +870,27 @@
       function buildPod(slot, mirrored){
         var cp = config[slot], p = PLAYERS[cp.pi];
         var pod = document.createElement("div");
-        pod.className = "pod" + (mirrored ? " mirrored" : "") + (slot === turn && phase !== "over" ? " turn" : "") + (finished[slot] ? " done" : "") + (online && seatConnected[slot] === false ? " disc" : "");
+        // A finished player keeps their rank — leaving afterwards changes
+        // nothing, so their pod never shows the disconnected styling.
+        var showDisc = online && seatConnected[slot] === false && !finished[slot];
+        pod.className = "pod" + (mirrored ? " mirrored" : "") + (slot === turn && phase !== "over" && !finished[slot] ? " turn" : "") + (finished[slot] ? " done" : "") + (showDisc ? " disc" : "");
+        pod.setAttribute("data-slot", slot);
         var badge = badgeFor(cp, slot);
         var homeCount = tokens[slot].filter(function(x){ return x === 56; }).length;
         var dots = "";
         for(var i=0;i<4;i++){
           dots += '<span class="pdot2"' + (i < homeCount ? ' style="background:' + p.color + '; border-color:rgba(255,255,255,.7)"' : '') + '></span>';
         }
+        var medal = finished[slot] ? rankMedalFor(slot) : "";
         pod.innerHTML =
+          (medal ? '<span class="rank-badge" aria-label="Finished ' + ordinal(ranks.indexOf(slot) + 1) + '">' + medal + '</span>' : '') +
           '<div class="avatar" style="background:' + p.color + '30">' + AVATARS[p.key] + '</div>' +
           '<div class="pinfo">' +
-            '<div class="pname">' + escapeHtml(cp.name) + (finished[slot] ? " 👑" : "") + (online && seatConnected[slot] === false ? " 📴" : "") + '</div>' +
-            '<div class="pmeta"><span class="badge ' + badge.cls + '">' + badge.text + '</span>' +
+            '<div class="pname">' + escapeHtml(cp.name) + (showDisc ? " 📴" : "") + '</div>' +
+            '<div class="pmeta"><span class="badge ' + badge.cls + '">' + (finished[slot] ? ordinal(ranks.indexOf(slot) + 1).toUpperCase() + " PLACE" : badge.text) + '</span>' +
             '<span class="pdots">' + dots + '</span></div>' +
           '</div>';
+        podEls[slot] = pod;
         var pd = document.createElement("div");
         pd.className = "pod-dice dim";
         pd.setAttribute("role","button");
@@ -769,7 +905,7 @@
       function renderStrip(){
         var topHost = $("podsTop"), botHost = $("podsBottom");
         if(topHost && botHost){
-          topHost.innerHTML = ""; botHost.innerHTML = ""; podDiceEls = {};
+          topHost.innerHTML = ""; botHost.innerHTML = ""; podDiceEls = {}; podEls = {};
           var byPi = {};
           config.forEach(function(cp, slot){ byPi[cp.pi] = slot; });
           // Top row: green (top-left yard) then yellow (top-right). Bottom row: red (bottom-left) then blue (bottom-right).
@@ -784,6 +920,9 @@
             });
           });
           paintPodDice();
+          // Re-attach any reaction bubbles still inside their 3s window —
+          // rebuilding the pods above would otherwise wipe them early.
+          Object.keys(activeReactions).forEach(function(k){ paintReactionBubble(parseInt(k, 10)); });
         }
         var cp = config[turn];
         if(cp){
@@ -791,6 +930,73 @@
           var pillDot = $("pillDot"); if(pillDot) pillDot.style.background = PLAYERS[cp.pi].color;
           $("turnName").textContent = phase === "over" ? "Game over" : (online && turn === mySlot ? "Your turn 🎲" : cp.name + (cp.type === "cpu" ? " (Computer)" : "") + "'s turn");
         }
+        // Vibrate briefly when an online turn BECOMES mine (transition only —
+        // renderStrip runs many times per turn, so dedupe on the turn change).
+        try{
+          if(turn !== vibrateLastTurn){
+            var becameMine = online && typeof gameEntered !== "undefined" && gameEntered && turn === mySlot && phase !== "over" && !finished[mySlot];
+            vibrateLastTurn = turn;
+            if(becameMine && navigator.vibrate) navigator.vibrate(120);
+          }
+        }catch(e){}
+      }
+      // ---------- Reactions (online only, via Firebase) ----------
+      function paintReactionBubble(slot){
+        var pod = podEls[slot]; if(!pod) return;
+        var old = pod.querySelector(".reaction-bubble"); if(old) old.remove();
+        var a = activeReactions[slot];
+        if(!a || a.until <= Date.now()) return;
+        var b = document.createElement("div");
+        b.className = "reaction-bubble show";
+        var isWords = a.text.length > 2;
+        b.innerHTML = '<span class="rb-text' + (isWords ? ' words' : '') + '">' + escapeHtml(a.text) + '</span><span class="rb-name">' + escapeHtml(a.name) + '</span>';
+        pod.appendChild(b);
+      }
+      function showReactionBubble(slot, name, text){
+        activeReactions[slot] = { name: name, text: text, until: Date.now() + 3000 };
+        paintReactionBubble(slot);
+        setTimeout(function(){
+          var a = activeReactions[slot];
+          if(a && a.until <= Date.now()){ delete activeReactions[slot]; paintReactionBubble(slot); }
+        }, 3150);
+      }
+      function sendReaction(text){
+        if(!online || !roomRef || mySlot < 0 || !gameEntered) return;
+        var now = Date.now();
+        if(now - lastReactionAt < 2000){ toast("Slow down 😅 — one reaction every 2 seconds", 1200); return; }
+        lastReactionAt = now;
+        var bar = $("reactionBar");
+        if(bar){
+          bar.querySelectorAll(".reaction-btn").forEach(function(x){ x.classList.add("cooling"); });
+          setTimeout(function(){ bar.querySelectorAll(".reaction-btn").forEach(function(x){ x.classList.remove("cooling"); }); }, 2000);
+        }
+        try{
+          roomRef.child("reactions").push({
+            seat: mySeat, slot: mySlot,
+            name: (config[mySlot] ? config[mySlot].name : "Player"),
+            text: text, ts: now, cid: clientId
+          });
+        }catch(e){}
+        beep(740,.06,"sine",.06);
+      }
+      function onReactionAdded(snap){
+        var r = snap.val(); if(!r || !gameEntered) return;
+        if(REACTION_TEXTS.indexOf(r.text) < 0) return; // only the known set
+        if(r.ts && Date.now() - r.ts > 9000) return;   // history replay on attach — ignore old ones
+        var slot = (typeof r.slot === "number") ? r.slot : -1;
+        if(slot < 0 || !config[slot] || slotSeat[slot] !== r.seat) slot = slotSeat.indexOf(r.seat);
+        if(slot < 0 || !config[slot]) return;
+        showReactionBubble(slot, r.name || config[slot].name, r.text);
+      }
+      function attachReactions(){
+        if(!roomRef || reactionListenerOn) return;
+        reactionsRef = roomRef.child("reactions");
+        reactionsRef.on("child_added", onReactionAdded);
+        reactionListenerOn = true;
+      }
+      function detachReactions(){
+        if(reactionsRef){ try{ reactionsRef.off(); }catch(e){} }
+        reactionsRef = null; reactionListenerOn = false; activeReactions = {};
       }
       function escapeHtml(s){
         return String(s).replace(/[&<>"']/g, function(ch){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]; });
@@ -835,9 +1041,90 @@
         }
         return out;
       }
+      // ----- Auto-move priority for the turn timer -----
+      // (1) capture, (2) finish a token, (3) bring out on a 6, (4) furthest along.
+      function pickAutoMove(slot, moves, val){
+        var p = PLAYERS[config[slot].pi];
+        function destOf(ti){ var pr = tokens[slot][ti]; return pr === -1 ? 0 : pr + val; }
+        function isCapture(ti){
+          var d = destOf(ti); if(d < 0 || d > 50) return false;
+          var g = (p.start + d) % 52; if(SAFE[g]) return false;
+          for(var s=0;s<config.length;s++){ if(s===slot) continue; var op=PLAYERS[config[s].pi];
+            for(var t=0;t<4;t++){ var opg=tokens[s][t]; if(opg>=0&&opg<=50&&(op.start+opg)%52===g) return true; } }
+          return false;
+        }
+        var i, ti;
+        for(i=0;i<moves.length;i++){ if(isCapture(moves[i])) return moves[i]; }
+        for(i=0;i<moves.length;i++){ if(destOf(moves[i]) === 56) return moves[i]; }
+        if(val === 6){ for(i=0;i<moves.length;i++){ if(tokens[slot][moves[i]] === -1) return moves[i]; } }
+        var best = moves[0], bestProg = -99;
+        moves.forEach(function(m){ if(tokens[slot][m] > bestProg){ bestProg = tokens[slot][m]; best = m; } });
+        return best;
+      }
+      // ----- Turn timer (online only) -----
+      function isTimerDriver(){
+        if(!online) return false;
+        if(turn === mySlot) return true;
+        if(config[turn] && config[turn].type === "cpu" && mySlot === cpuDriverSlot()) return true;
+        if(seatConnected[turn] === false && mySlot === cpuDriverSlot()) return true;
+        return false;
+      }
+      function stopTurnTimer(){ if(timerInterval){ clearInterval(timerInterval); timerInterval = null; } var w=$("turnTimerWrap"); if(w && !online) w.hidden = true; }
+      function paintTimer(){
+        var fill = $("turnTimerFill"), txt = $("turnTimerText"); if(!fill || !txt) return;
+        var leftMs = timerPaused ? timerRemainingMs : Math.max(0, timerDeadline - Date.now());
+        var leftS = Math.ceil(leftMs / 1000);
+        fill.style.width = Math.max(0, Math.min(100, leftMs / (TURN_SECONDS*1000) * 100)) + "%";
+        fill.classList.toggle("low", leftS <= 10);
+        txt.textContent = leftS + "s left";
+      }
+      function startTurnTimer(){
+        stopTurnTimer();
+        var wrap = $("turnTimerWrap");
+        if(!online || phase === "over" || !config.length){ if(wrap) wrap.hidden = true; return; }
+        if(wrap) wrap.hidden = false;
+        timerPaused = false; timerDeadline = Date.now() + TURN_SECONDS*1000; timerRemainingMs = TURN_SECONDS*1000;
+        timerTurnKey = turn + "|" + phase + "|" + Date.now();
+        ensureTurnTimer._turn = turn + ""; ensureTurnTimer._phase = phase;
+        paintTimer();
+        timerInterval = setInterval(function(){
+          if(timerPaused) return;
+          paintTimer();
+          if(Date.now() >= timerDeadline) onTurnTimerExpire();
+        }, 250);
+      }
+      function ensureTurnTimer(){
+        if(!online){ var w=$("turnTimerWrap"); if(w) w.hidden = true; return; }
+        if(phase === "over"){ stopTurnTimer(); var w2=$("turnTimerWrap"); if(w2) w2.hidden = true; return; }
+        // (Re)start when the turn slot changes, or when a fresh roll phase begins (extra turn).
+        var key = turn + "";
+        if(ensureTurnTimer._turn !== key || (phase === "roll" && ensureTurnTimer._phase !== "roll" && !timerInterval)){
+          ensureTurnTimer._turn = key; startTurnTimer();
+        }
+        ensureTurnTimer._phase = phase;
+        var w3=$("turnTimerWrap"); if(w3 && online && phase !== "over") w3.hidden = false;
+      }
+      function pauseTurnTimer(){
+        if(timerInterval && !timerPaused){ timerRemainingMs = Math.max(0, timerDeadline - Date.now()); timerPaused = true; paintTimer(); }
+      }
+      function resumeTurnTimer(){
+        if(timerPaused){ timerPaused = false; timerDeadline = Date.now() + timerRemainingMs; paintTimer(); }
+      }
+      function onTurnTimerExpire(){
+        stopTurnTimer();
+        if(!online || phase === "over" || busy) { /* if busy animating, restart a fresh window after */ if(phase!=="over") setTimeout(function(){ if(online && phase!=="over") startTurnTimer(); }, 900); return; }
+        if(!isTimerDriver()) return; // only the driver auto-plays; other screens just watch the synced result
+        toast("⏱️ Time up — auto-playing this turn");
+        if(phase === "roll"){ autoMovePending = true; forceDrive = true; rollDice(); if(!busy) { forceDrive = false; autoMovePending = false; } }
+        else if(phase === "move"){
+          var mv = movableTokens(turn, diceVal);
+          if(mv.length) doMove(pickAutoMove(turn, mv, diceVal)); else nextTurn();
+        }
+      }
       function rollDice(){
         if(phase !== "roll" || busy) return;
-        if(!drivesTurn()) return; // online: only the device that owns this turn may roll
+        if(!drivesTurn() && !forceDrive) return; // online: only the device that owns this turn may roll
+        forceDrive = false;
         busy = true; phase = "anim";
         sndRoll();
         diceEl.classList.add("rolling");
@@ -873,8 +1160,16 @@
         }
         phase = "move";
         pushState(); // online: broadcast the roll so every device shows the dice
+        if(autoMovePending){
+          autoMovePending = false;
+          renderStrip();
+          var pick = pickAutoMove(turn, moves, diceVal);
+          return setTimeout(function(){ if(phase === "move") doMove(pick); }, 450);
+        }
         if(cp.type === "human"){
           markMovable(turn, moves);
+          rollBtn.disabled = true;
+        } else if(cp.type === "remote"){
           rollBtn.disabled = true;
         } else {
           setTimeout(function(){ aiMove(moves); }, 650);
@@ -944,19 +1239,27 @@
         var cp = config[slot], prog = tokens[slot][ti];
         var reachedHome = prog === 56;
         if(reachedHome) sndHome();
-        // win check
+        // win check — in 3-4 player games the finisher takes the next rank
+        // and the game CONTINUES for the remaining places; in a 2-player
+        // game (or when only one player is left) the game ends here.
         if(tokens[slot].every(function(x){ return x === 56; })){
           finished[slot] = true; ranks.push(slot);
+          var ord = ordinal(ranks.length);
+          var medal = RANK_MEDALS[ranks.length - 1] || "🏆";
           sndWin(); confetti();
-          toast("🏆 " + cp.name + " finished all 4 tokens!");
-          var remaining = config.filter(function(_, s){ return !finished[s]; });
-          if(remaining.length <= 1){
-            remaining.forEach(function(_, s){ if(!finished[s]) ranks.push(s); });
-            phase = "over"; pushState(); renderStrip(); renderTokens();
+          toast(medal + " " + cp.name + " finished " + ord + "!");
+          var remainingSlots = [];
+          config.forEach(function(_, s){ if(!finished[s]) remainingSlots.push(s); });
+          if(remainingSlots.length <= 1){
+            // Last remaining player takes the final rank automatically.
+            remainingSlots.forEach(function(s){ ranks.push(s); });
+            phase = "over"; stopTurnTimer(); pushState(); renderStrip(); renderTokens();
             return setTimeout(showWin, 900);
           }
-          setStatus(cp.name + " wins a place! Remaining players keep racing.");
-          return setTimeout(nextTurn, 1200);
+          setStatus(cp.name + " finished " + ord + "! " + medal + " Game continues — " + remainingSlots.length + " players still racing for the next places.");
+          pushState(); // broadcast the new rank + finished flag right away
+          renderStrip(); renderTokens();
+          return setTimeout(nextTurn, 1400);
         }
         var extra = diceVal === 6 || captured || reachedHome;
         if(captured) setStatus(cp.name + " captured an opponent! Extra turn ⚔️");
@@ -967,6 +1270,7 @@
           pushState();
           renderStrip(); renderTokens();
           updateRollBtn();
+          ensureTurnTimer._turn = null; startTurnTimer();
           if(cp.type === "cpu") setTimeout(cpuRoll, 700);
         } else {
           nextTurn();
@@ -974,14 +1278,16 @@
       }
       function nextTurn(){
         clearMovable();
+        autoMovePending = false; forceDrive = false;
         sixStreak = 0;
-        if(phase === "over") return;
+        if(phase === "over"){ stopTurnTimer(); return; }
         var guard = 0;
         do { turn = (turn + 1) % config.length; guard++; } while(finished[turn] && guard < 10);
         phase = "roll"; diceVal = 0;
         pushState(); // online: broadcast the turn change
         renderStrip(); renderTokens();
         updateRollBtn();
+        ensureTurnTimer._turn = null; startTurnTimer();
         var cp = current();
         if(online && turn === mySlot) setStatus("Your turn — tap Roll (or the dice)! 🎲");
         else if(online && cp.type !== "cpu") setStatus(cp.name + "'s turn — waiting for them to play…");
@@ -994,6 +1300,7 @@
         rollBtn.textContent = "🎲 Roll";
         diceEl.classList.toggle("can-roll", phase === "roll" && !!cp && cp.type === "human");
         paintPodDice();
+        if(online) ensureTurnTimer(); else { var w=$("turnTimerWrap"); if(w) w.hidden = true; }
       }
       function cpuRoll(){ if(phase === "roll" && current() && current().type === "cpu") rollDice(); }
 
@@ -1063,20 +1370,39 @@
       function showWin(){
         var first = config[ranks[0]];
         $("winTitle").textContent = first.name + " wins! 🏆";
-        $("winSub").textContent = "Final standings";
+        $("winSub").textContent = config.length > 2 ? "Final standings — everyone raced to the end!" : "Final standings";
         var list = $("rankList"); list.innerHTML = "";
         var medals = ["🥇","🥈","🥉","4️⃣"];
-        ranks.forEach(function(slot, i){
+        // Full standings in rank order; any slot missing from ranks
+        // (shouldn't happen) is appended so nobody is left off the list.
+        var displayRanks = ranks.slice();
+        config.forEach(function(_, s){ if(displayRanks.indexOf(s) < 0) displayRanks.push(s); });
+        displayRanks.forEach(function(slot, i){
           var row = document.createElement("div");
           row.innerHTML = "<span>" + medals[i] + " " + escapeHtml(config[slot].name) + "</span><span>" + PLAYERS[config[slot].pi].name + "</span>";
           list.appendChild(row);
         });
+        stopTurnTimer(); var tw=$("turnTimerWrap"); if(tw) tw.hidden = true;
         if(online){
-          $("playAgainBtn").textContent = isHost ? "▶ Play again" : "Waiting for host to restart…";
-          $("playAgainBtn").disabled = !isHost;
+          // Online: no instant restart — Rematch goes back to the SAME room's lobby.
+          $("playAgainBtn").style.display = "none";
+          var rb = $("rematchBtn"), rh = $("rematchHint");
+          if(isHost){
+            if(rb){ rb.style.display = ""; rb.disabled = false; rb.textContent = "🔁 Rematch — back to lobby"; }
+            if(rh){ rh.style.display = ""; rh.textContent = "Same room, same code and link — players who left are dropped, everyone else stays in the lobby."; }
+          } else {
+            if(rb) rb.style.display = "none";
+            if(rh){ rh.style.display = ""; rh.textContent = "Waiting for the host to start a rematch… You will be taken back to the lobby automatically."; }
+          }
+          // Game is over: the saved seat token is no longer needed for a mid-game rejoin.
+          // (It is re-saved automatically if the host starts a rematch lobby.)
+          clearReconnect();
         } else {
+          $("playAgainBtn").style.display = "";
           $("playAgainBtn").textContent = "▶ Play again";
           $("playAgainBtn").disabled = false;
+          var rb2 = $("rematchBtn"); if(rb2) rb2.style.display = "none";
+          var rh2 = $("rematchHint"); if(rh2) rh2.style.display = "none";
         }
         $("winOverlay").classList.add("show");
       }
@@ -1143,6 +1469,8 @@
         if(active.length < 2){ $("setupErr").textContent = "Pick at least 2 players to start a match."; return; }
         if(active.every(function(a){ return a.type === "cpu"; })){ $("setupErr").textContent = "At least one player must be Human."; return; }
         $("setupErr").textContent = "";
+        var rbl = $("reactionBar"); if(rbl) rbl.hidden = true; // no reactions in local pass-and-play
+        vibrateLastTurn = -1;
         config = active;
         lastDice = config.map(function(){ return 0; });
         tokens = config.map(function(){ return [-1,-1,-1,-1]; });
@@ -1184,8 +1512,8 @@
         if(current().type === "cpu") setTimeout(cpuRoll, 800);
       }
       // ----- Leave game (with confirmation popup) -----
-      function openLeaveConfirm(){ $("leaveOverlay").classList.add("show"); }
-      function closeLeaveConfirm(){ $("leaveOverlay").classList.remove("show"); }
+      function openLeaveConfirm(){ pauseTurnTimer(); $("leaveOverlay").classList.add("show"); }
+      function closeLeaveConfirm(){ $("leaveOverlay").classList.remove("show"); resumeTurnTimer(); }
       $("leaveBtn").addEventListener("click", openLeaveConfirm);
       $("leaveNoBtn").addEventListener("click", closeLeaveConfirm);
       $("leaveYesBtn").addEventListener("click", function(){
@@ -1294,6 +1622,37 @@
         }
       }
 
+      // Invite links point at the game's canonical live address (GitHub Pages),
+      // never at whatever address this page happens to be framed under — so the
+      // link a player copies is always the real, shareable one.
+      var INVITE_BASE = "https://thejackryan7085.github.io/ludo-game/";
+      function inviteUrlFor(code){ return INVITE_BASE + "?room=" + code; }
+      // ----- Reconnect storage (localStorage, per-room seat token) -----
+      var RECONNECT_KEY = "ludo_reconnect_v1";
+      function saveReconnect(){
+        try{ if(roomCode && mySeat >= 0) localStorage.setItem(RECONNECT_KEY, JSON.stringify({ code: roomCode, seat: mySeat, token: clientId, name: myOnlineName(), ts: Date.now() })); }catch(e){}
+      }
+      function clearReconnect(){ try{ localStorage.removeItem(RECONNECT_KEY); }catch(e){} pendingRejoin = null; var b=$("rejoinBanner"); if(b) b.hidden = true; }
+      function loadReconnect(){
+        try{ var raw = localStorage.getItem(RECONNECT_KEY); if(!raw) return null; var o = JSON.parse(raw); if(!o || !o.code || typeof o.seat !== "number" || !o.token) return null; return o; }catch(e){ return null; }
+      }
+      function updateAwayStatusText(){
+        if(!online || !gameEntered) return;
+        var awaySlots = Object.keys(awaySince).filter(function(k){ return seatConnected[k] === false && !seatLeft[k] && !exitHandled[k] && !finished[k]; });
+        if(!awaySlots.length) return;
+        var slot = parseInt(awaySlots[0], 10), cp = config[slot]; if(!cp) return;
+        var leftS = Math.max(0, GRACE_SECONDS - Math.floor((Date.now() - awaySince[slot]) / 1000));
+        setStatus(cp.name + " lost connection — waiting for them to return… (" + leftS + "s) ⏳ Seat reserved, game paused for them.");
+      }
+      function ensureAwayTicker(){
+        if(awayTicker) return;
+        awayTicker = setInterval(function(){
+          if(!online || !gameEntered){ return; }
+          updateAwayStatusText();
+          // Re-check expiry in case a timeout was missed (e.g. tab was asleep).
+          checkExitRules();
+        }, 1000);
+      }
       // ----- Room create / join -----
       function onlineErr(msg){ $("onlineErr").textContent = msg || ""; }
       function myOnlineName(){
@@ -1363,34 +1722,44 @@
         online = true; isHost = host; roomCode = code; mySeat = seat; roomStatus = "lobby";
         roomRef = db.ref("rooms/" + code);
         myPlayerRef = roomRef.child("players/" + seat);
-        myPlayerRef.child("connected").set(true);
+        myPlayerRef.update({ connected: true, left: false });
         myPlayerRef.onDisconnect().update({ connected: false });
+        saveReconnect();
         db.ref(".info/connected").on("value", function(s){
           if(s.val() === true && myPlayerRef){
-            myPlayerRef.child("connected").set(true);
+            myPlayerRef.update({ connected: true, left: false });
             myPlayerRef.onDisconnect().update({ connected: false });
           }
         });
         roomRef.on("value", onRoomSnapshot);
+        attachReactions();
         $("setupCard").hidden = true;
         $("gameArea").hidden = true;
         $("newGameBtn").style.display = "none";
         $("lobbyCard").hidden = false;
         $("lobbyCode").textContent = code;
         var inviteEl = $("inviteLink");
-        if(inviteEl) inviteEl.value = window.location.href.split(/[?#]/)[0] + "?room=" + code;
+        if(inviteEl) inviteEl.value = inviteUrlFor(code);
         $("lobbyStartBtn").style.display = host ? "" : "none";
         $("fillCpuRow").style.display = host ? "" : "none";
         window.scrollTo({ top:0, behavior:"smooth" });
       }
       function leaveRoom(){
+        // Intentional leave (Leave button): NO grace — mark left:true so other
+        // devices apply the exit rules immediately, and clear my saved token.
+        clearReconnect(); stopTurnTimer();
+        detachReactions();
+        var rbx = $("reactionBar"); if(rbx) rbx.hidden = true;
+        vibrateLastTurn = -1;
+        if(awayTicker){ clearInterval(awayTicker); awayTicker = null; }
         if(roomRef){
           try{
             if(roomStatus === "lobby"){
               if(isHost) roomRef.remove();
               else if(myPlayerRef) myPlayerRef.remove();
             } else if(myPlayerRef){
-              myPlayerRef.child("connected").set(false);
+              try{ myPlayerRef.onDisconnect().cancel(); }catch(e2){}
+              myPlayerRef.update({ connected: false, left: true, leftAt: Date.now() });
             }
           }catch(e){}
           try{ roomRef.child("game").off(); }catch(e){}
@@ -1399,7 +1768,7 @@
         }
         online = false; isHost = false; roomCode = null; mySeat = -1; mySlot = -1;
         myPlayerRef = null; gameEntered = false; gameListenerOn = false; roomStatus = "";
-        slotSeat = []; seatConnected = {};
+        slotSeat = []; seatConnected = {}; seatLeft = {}; seatWasConnected = {}; awaySince = {};
         humanSeatSlot = {}; hostSlotIdx = -1; exitHandled = {};
         Object.keys(exitTimers).forEach(function(k){ clearTimeout(exitTimers[k]); });
         exitTimers = {};
@@ -1414,27 +1783,66 @@
         var room = snap.val();
         if(!room){
           if(online && !gameEntered){ toast("The host closed the room."); backToSetup(); }
+          else if(online && gameEntered){ clearReconnect(); }
           return;
         }
+        var prevStatus = roomStatus;
         roomStatus = room.status;
         var players = room.players || {};
+        // Rematch: host reset the finished/playing room back to the lobby.
+        if(gameEntered && room.status === "lobby"){
+          gameEntered = false; phase = "over"; stopTurnTimer();
+          var rbm = $("reactionBar"); if(rbm) rbm.hidden = true;
+          try{ if(roomRef) roomRef.child("game").off(); }catch(e){} gameListenerOn = false;
+          $("winOverlay").classList.remove("show");
+          $("gameArea").hidden = true; $("onlineBar").style.display = "none";
+          $("lobbyCard").hidden = false; $("setupCard").hidden = true;
+          $("lobbyCode").textContent = roomCode;
+          var iv = $("inviteLink"); if(iv) iv.value = inviteUrlFor(roomCode);
+          $("lobbyStartBtn").style.display = isHost ? "" : "none";
+          $("fillCpuRow").style.display = isHost ? "" : "none";
+          saveReconnect();
+          toast(isHost ? "🔁 Rematch lobby ready — press Start when everyone is in!" : "🔁 Host is setting up a rematch — you are back in the lobby!");
+          renderLobby(players, room);
+          window.scrollTo({ top:0, behavior:"smooth" });
+          return;
+        }
         if(!gameEntered) renderLobby(players, room);
         if(gameEntered){
           slotSeat.forEach(function(seat, slot){
             var p = players[String(seat)];
-            seatConnected[slot] = p ? !!p.connected : false;
+            var wasConn = seatWasConnected[slot];
+            var nowConn = p ? !!p.connected : false;
+            seatConnected[slot] = nowConn;
+            seatLeft[slot] = p ? !!p.left : false;
+            if(p && !p.left && nowConn && !awaySince[slot]){ /* steady state */ }
+            if(p && !p.left && !nowConn && awaySince[slot] == null && slot !== mySlot){ awaySince[slot] = Date.now(); }
+            if(nowConn && wasConn === false && slot !== mySlot && config[slot]){
+              delete awaySince[slot];
+              toast("👋 " + config[slot].name + " is back!");
+              setStatus(config[slot].name + " is back! Game continues 🎉");
+            }
+            if(nowConn) delete awaySince[slot];
+            seatWasConnected[slot] = nowConn;
             if(p && config[slot]){
               if(p.name) config[slot].name = p.name; // keep names live
-              config[slot].type = seat === mySeat ? "human" : (p.type === "cpu" ? "cpu" : "remote");
+              // Don't resurrect a taken-over seat: if exit rules already converted it, keep cpu.
+              if(!exitHandled[slot]) config[slot].type = seat === mySeat ? "human" : (p.type === "cpu" ? "cpu" : "remote");
               if(room.hostCid && p.cid === room.hostCid) hostSlotIdx = slot;
             }
           });
+          ensureAwayTicker();
           renderStrip();
           renderTakeover();
           checkExitRules();
+          updateAwayStatusText();
+          ensureTurnTimer();
         }
         if(room.status === "playing" && !gameEntered && room.config){
           startOnlineGameFromRoom(room);
+        }
+        if(room.status === "finished" && gameEntered){
+          // Game over on another device — token no longer needed (handled in showWin too).
         }
       }
       function renderLobby(players, room){
@@ -1500,10 +1908,11 @@
         });
         mySlot = slotSeat.indexOf(mySeat);
         lastDice = config.map(function(){ return 0; });
-        seatConnected = {};
+        seatConnected = {}; seatLeft = {}; seatWasConnected = {}; awaySince = {};
         humanSeatSlot = {}; hostSlotIdx = -1; exitHandled = {};
+        Object.keys(exitTimers).forEach(function(k){ clearTimeout(exitTimers[k]); }); exitTimers = {};
         config.forEach(function(c, slot){
-          seatConnected[slot] = true;
+          seatConnected[slot] = true; seatWasConnected[slot] = true;
           humanSeatSlot[slot] = cfg[slot].type !== "cpu";
           if(hostCid && cfg[slot].cid === hostCid) hostSlotIdx = slot;
         });
@@ -1552,6 +1961,8 @@
       }
       function enterOnlineGameUI(){
         gameEntered = true;
+        vibrateLastTurn = -1;
+        var rb = $("reactionBar"); if(rb) rb.hidden = false; // reactions: online games only
         $("lobbyCard").hidden = true;
         $("setupCard").hidden = true;
         $("gameArea").hidden = false;
@@ -1565,6 +1976,7 @@
         buildBoard();
         drawDice(diceVal || 6);
         renderTokens(); renderStrip(); updateRollBtn();
+        ensureTurnTimer._turn = null; startTurnTimer(); ensureAwayTicker();
         if(roomRef && !gameListenerOn){
           gameListenerOn = true;
           roomRef.child("game").on("value", onGameSnapshot);
@@ -1574,6 +1986,8 @@
       function onGameSnapshot(snap){
         var g = snap.val(); if(!g || !gameEntered) return;
         if(g.by === clientId) return; // my own write — local logic already applied it
+        var prevFinished = {};
+        Object.keys(finished).forEach(function(k){ prevFinished[k] = finished[k]; });
         tokens = normalizeTokens(g.tokens);
         turn = g.turn || 0; diceVal = g.dice || 0; sixStreak = g.six || 0;
         if(diceVal > 0) lastDice[turn] = diceVal;
@@ -1583,11 +1997,25 @@
         for(var i=0;i<config.length;i++){ if(fin[i]) finished[i] = true; }
         drawDice(diceVal || 6);
         renderTokens(); renderStrip(); updateRollBtn();
+        // Announce a rank finish that happened on another device, so every
+        // screen tells the same story (the finisher's device already did).
+        var newFinisher = -1;
+        config.forEach(function(_, s){ if(finished[s] && !prevFinished[s]) newFinisher = s; });
+        if(newFinisher >= 0 && config[newFinisher]){
+          var rIdx = ranks.indexOf(newFinisher);
+          var o2 = ordinal(rIdx >= 0 ? rIdx + 1 : ranks.length);
+          var m2 = RANK_MEDALS[rIdx >= 0 ? rIdx : ranks.length - 1] || "🏆";
+          toast(m2 + " " + config[newFinisher].name + " finished " + o2 + "!");
+          if(phase !== "over") setStatus(config[newFinisher].name + " finished " + o2 + "! " + m2 + " Game continues for the remaining places.");
+        }
         if(phase === "over"){
+          stopTurnTimer();
           if(!$("winOverlay").classList.contains("show")) showWin();
         } else {
           $("winOverlay").classList.remove("show");
-          applyGameStatus();
+          if(newFinisher < 0) applyGameStatus();
+          updateAwayStatusText();
+          ensureTurnTimer();
           maybeDriveCpu();
         }
       }
@@ -1617,7 +2045,9 @@
         area.innerHTML = "";
         if(!isHost || phase === "over") return;
         config.forEach(function(cp, slot){
-          if(cp.type === "remote" && seatConnected[slot] === false){
+          // During the 90s reconnect grace the seat is RESERVED — no manual takeover yet.
+          // Show the button only for an intentional leave or after grace has expired.
+          if(cp.type === "remote" && !finished[slot] && seatConnected[slot] === false && (seatLeft[slot] || exitHandled[slot])){
             var b = document.createElement("button");
             b.className = "btn btn-main takeover-btn"; b.type = "button";
             b.textContent = "🤖 Computer plays for " + cp.name;
@@ -1648,6 +2078,8 @@
       // 3/4-player match: the computer automatically takes over the empty seat.
       function declareWinByExit(leaverSlot){
         if(phase === "over") return;
+        if(finished[leaverSlot]) return; // a finished player leaving changes nothing — they keep their rank
+        stopTurnTimer();
         var winnerSlot = -1;
         for(var s=0; s<config.length; s++){ if(s !== leaverSlot) winnerSlot = s; }
         if(winnerSlot < 0) return;
@@ -1663,6 +2095,7 @@
       }
       function autoTakeover(slot){
         var cp = config[slot]; if(!cp) return;
+        if(finished[slot]) return; // finished seats are never taken over — the rank is final
         config[slot].type = "cpu";
         if(roomRef) roomRef.child("players/" + slotSeat[slot]).update({ type: "cpu" });
         setStatus(cp.name + " left the game — computer took over their seat 🤖 Game continues!");
@@ -1680,24 +2113,64 @@
         }
       }
       function checkExitRules(){
-        if(!online || !gameEntered || phase === "over" || roomStatus !== "playing") return;
+        if(!online || !gameEntered || phase === "over" || (roomStatus !== "playing" && roomStatus !== "finished")) return;
+        if(roomStatus === "finished") return;
         config.forEach(function(cp, slot){
           if(!humanSeatSlot[slot] || slot === mySlot) return;   // only other people's real seats
+          if(finished[slot]) return;                           // finished players keep their rank — leaving changes nothing
           if(config[slot].type === "cpu") return;               // already taken over
-          if(seatConnected[slot] !== false){
-            if(exitTimers[slot]){ clearTimeout(exitTimers[slot]); delete exitTimers[slot]; } // came back in time
+          if(exitHandled[slot]) return;
+          // Intentional leave via the Leave button: immediate effect, NO grace.
+          if(seatLeft[slot]){
+            exitHandled[slot] = true; delete awaySince[slot];
+            if(exitTimers[slot]){ clearTimeout(exitTimers[slot]); delete exitTimers[slot]; }
+            if(config.length === 2) declareWinByExit(slot); else autoTakeover(slot);
             return;
           }
-          if(exitHandled[slot] || exitTimers[slot]) return;
-          // Small grace period so a brief network flicker doesn't end a match.
+          if(seatConnected[slot] !== false){
+            if(exitTimers[slot]){ clearTimeout(exitTimers[slot]); delete exitTimers[slot]; } // came back in time
+            delete awaySince[slot];
+            return;
+          }
+          // Disconnected (tab closed / refresh / network loss): seat stays RESERVED
+          // for 90 seconds. Exit rules fire ONLY if the grace expires.
+          if(awaySince[slot] == null) awaySince[slot] = Date.now();
+          if(exitTimers[slot]) return;
+          var elapsed = Date.now() - awaySince[slot];
+          var waitMs = Math.max(0, GRACE_SECONDS*1000 - elapsed);
           exitTimers[slot] = setTimeout(function(){
             delete exitTimers[slot];
             if(!online || !gameEntered || phase === "over") return;
-            if(seatConnected[slot] !== false || exitHandled[slot]) return;
-            exitHandled[slot] = true;
+            if(finished[slot]) return; // finished while away — rank stands, nothing to do
+            if(seatConnected[slot] !== false || seatLeft[slot] || exitHandled[slot]) return;
+            // Grace expired without a return.
+            exitHandled[slot] = true; delete awaySince[slot];
             if(config.length === 2) declareWinByExit(slot);
             else autoTakeover(slot);
-          }, 2500);
+          }, waitMs);
+        });
+      }
+      // ----- Rematch in the same room (host -> back to lobby) -----
+      function hostRematchToLobby(){
+        if(!online || !isHost || !roomRef) return;
+        var code = roomCode, seat = mySeat;
+        roomRef.once("value").then(function(snap){
+          var room = snap.val(); if(!room) return;
+          var players = room.players || {};
+          var updates = { status: "lobby", config: null, game: null };
+          var ref = roomRef;
+          // Drop players who already left (intentional left or currently away after game end).
+          Object.keys(players).forEach(function(k){
+            var p = players[k];
+            if(p && (p.left || !p.connected) && parseInt(k,10) !== seat){ updates["players/" + k] = null; }
+            else if(p && p.type === "cpu"){ updates["players/" + k + "/type"] = "human"; }
+          });
+          $("winOverlay").classList.remove("show");
+          ref.update(updates).then(function(){
+            // My own snapshot handler moves me to the lobby too; save token for the lobby stay.
+            saveReconnect();
+            toast("🔁 Rematch lobby ready!");
+          });
         });
       }
 
@@ -1731,6 +2204,54 @@
       $("onlineName").addEventListener("keydown", function(e){
         if(e.key === "Enter" && ($("joinCode").value || "").trim()) joinRoom();
       });
+      // ----- Rejoin detection on page load -----
+      function checkSavedRejoin(){
+        if(!db) return;
+        var saved = loadReconnect(); if(!saved) return;
+        // If the invite link points to a different room, that link wins — don't offer a stale seat.
+        try{ var urlRoom = (new URLSearchParams(window.location.search).get("room") || "").trim().toUpperCase(); if(urlRoom && urlRoom !== saved.code) return; }catch(e){}
+        db.ref("rooms/" + saved.code).once("value").then(function(snap){
+          if(!snap.exists()){ clearReconnect(); return; }
+          var room = snap.val();
+          if(room.status === "finished"){ clearReconnect(); return; }
+          var p = (room.players || {})[String(saved.seat)];
+          if(!p || p.cid !== saved.token || p.left){ clearReconnect(); return; }
+          // Seat exists and token matches. If the game already converted this seat to CPU
+          // (grace expired + takeover), the seat is no longer theirs.
+          if(room.status === "playing" && room.config){
+            var cfgEntry = null;
+            room.config.forEach(function(c){ if(c.seat === saved.seat) cfgEntry = c; });
+            if(!cfgEntry){ clearReconnect(); return; }
+            // If another connected human now claims it (shouldn't happen), don't offer.
+          }
+          pendingRejoin = saved;
+          var banner = $("rejoinBanner"), txt = $("rejoinText");
+          if(banner && txt){
+            txt.textContent = "Room " + saved.code + " — you are " + PLAYERS[saved.seat].name + " (" + (p.name || saved.name || "Player") + "). " + (room.status === "playing" ? "The game is still going on — jump straight back into your seat with everything synced." : "The room lobby is still open — jump back in.");
+            banner.hidden = false;
+          }
+          var on = $("onlineName"); if(on && p.name) on.value = p.name;
+        }).catch(function(){ /* offline at load — keep the token for next time */ });
+      }
+      function doRejoin(){
+        var saved = pendingRejoin || loadReconnect(); if(!saved || !db) return;
+        var btn = $("rejoinBtn"); if(btn) btn.disabled = true;
+        db.ref("rooms/" + saved.code).once("value").then(function(snap){
+          if(btn) btn.disabled = false;
+          if(!snap.exists()){ clearReconnect(); toast("That room is gone — start a fresh game."); return; }
+          var room = snap.val();
+          var p = (room.players || {})[String(saved.seat)];
+          if(!p || p.cid !== saved.token || p.left){ clearReconnect(); toast("Your saved seat is no longer available."); var b=$("rejoinBanner"); if(b) b.hidden = true; return; }
+          clientId = saved.token;
+          var host = room.hostCid === saved.token;
+          var banner2 = $("rejoinBanner"); if(banner2) banner2.hidden = true;
+          pendingRejoin = saved;
+          enterRoom(saved.code, saved.seat, host);
+          toast("👋 Welcome back! Rejoining your " + PLAYERS[saved.seat].name + " seat…");
+          // enterRoom's room listener fires startOnlineGameFromRoom when status is playing,
+          // which restores colour, name and the fully synced board state.
+        }).catch(function(){ if(btn) btn.disabled = false; toast("Could not rejoin — check your connection and try again."); });
+      }
 
       // ----- Online wiring -----
       document.querySelectorAll("#hostColorPick .cp-swatch").forEach(function(b){
@@ -1748,6 +2269,15 @@
       $("lobbyStartBtn").addEventListener("click", hostStart);
       $("lobbyLeaveBtn").addEventListener("click", backToSetup);
       $("leaveRoomBtn").addEventListener("click", openLeaveConfirm);
+      var rematchBtnEl = $("rematchBtn"); if(rematchBtnEl) rematchBtnEl.addEventListener("click", hostRematchToLobby);
+      document.querySelectorAll("#reactionBar .reaction-btn").forEach(function(b){
+        b.addEventListener("click", function(){ sendReaction(b.getAttribute("data-reaction")); });
+      });
+      var rejoinBtnEl = $("rejoinBtn"); if(rejoinBtnEl) rejoinBtnEl.addEventListener("click", doRejoin);
+      var rejoinDismissEl = $("rejoinDismissBtn"); if(rejoinDismissEl) rejoinDismissEl.addEventListener("click", function(){ var b=$("rejoinBanner"); if(b) b.hidden = true; });
+      // Local games never show the turn timer.
+      var ttw = $("turnTimerWrap"); if(ttw) ttw.hidden = true;
+      checkSavedRejoin();
 
       renderSetupRows();
     })();
