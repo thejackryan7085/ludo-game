@@ -472,8 +472,7 @@
           <button class="btn btn-main roll-btn" id="rollBtn" type="button">🎲 Roll</button>
         </div>
         <div class="underbar" id="underbar">
-          <button class="btn btn-ghost" id="restartBtn" type="button">↺ Restart match</button>
-          <button class="btn btn-ghost" id="changeBtn" type="button">⚙ Change players</button>
+          <button class="btn btn-ghost" id="leaveBtn" type="button">🚪 Leave</button>
         </div>
         <p class="foot-note" id="footNote">Pass &amp; play: hand the device to the next player on their turn.</p>
       </section>
@@ -488,6 +487,16 @@
         <div class="rank-list" id="rankList"></div>
         <button class="btn btn-main" id="playAgainBtn" type="button" style="width:100%; min-height:52px;">▶ Play again</button>
         <button class="btn btn-ghost" id="winSetupBtn" type="button" style="width:100%; margin-top:8px; color:var(--card-ink); border-color:var(--line); background:transparent;">⚙ Change players</button>
+      </div>
+    </div>
+    <!-- LEAVE CONFIRM -->
+    <div class="overlay" id="leaveOverlay">
+      <div class="win-card">
+        <div class="trophy">🚪</div>
+        <h2>Leave the game?</h2>
+        <p>Are you sure you want to leave the game?</p>
+        <button class="btn btn-main" id="leaveYesBtn" type="button" style="width:100%; min-height:52px;">Yes, leave</button>
+        <button class="btn btn-ghost" id="leaveNoBtn" type="button" style="width:100%; margin-top:8px; color:var(--card-ink); border-color:var(--line); background:transparent;">No</button>
       </div>
     </div>
     <div class="toast" id="toast"></div>
@@ -1140,6 +1149,7 @@
         turn = 0; diceVal = 0; phase = "roll"; sixStreak = 0; ranks = []; finished = {}; busy = false;
         $("setupCard").hidden = true;
         $("gameArea").hidden = false;
+        $("newGameBtn").style.display = "none";
         $("winOverlay").classList.remove("show");
         buildBoard();
         drawDice(6);
@@ -1151,9 +1161,11 @@
       function backToSetup(){
         if(online) leaveRoom();
         phase = "over"; busy = false; clearMovable();
+        closeLeaveConfirm();
         $("winOverlay").classList.remove("show");
         $("gameArea").hidden = true;
         $("setupCard").hidden = false;
+        $("newGameBtn").style.display = "";
         window.scrollTo({ top:0, behavior:"smooth" });
       }
 
@@ -1162,7 +1174,7 @@
       rollBtn.addEventListener("click", rollDice);
       diceEl.addEventListener("click", rollDice);
       diceEl.addEventListener("keydown", function(e){ if(e.key === "Enter" || e.key === " "){ e.preventDefault(); rollDice(); } });
-      $("restartBtn").addEventListener("click", function(){
+      function restartLocalMatch(){
         lastDice = config.map(function(){ return 0; });
         tokens = config.map(function(){ return [-1,-1,-1,-1]; });
         turn = 0; diceVal = 0; phase = "roll"; sixStreak = 0; ranks = []; finished = {}; busy = false;
@@ -1170,13 +1182,26 @@
         setStatus(current().name + "'s turn — fresh match, tap Roll!");
         toast("New match started");
         if(current().type === "cpu") setTimeout(cpuRoll, 800);
+      }
+      // ----- Leave game (with confirmation popup) -----
+      function openLeaveConfirm(){ $("leaveOverlay").classList.add("show"); }
+      function closeLeaveConfirm(){ $("leaveOverlay").classList.remove("show"); }
+      $("leaveBtn").addEventListener("click", openLeaveConfirm);
+      $("leaveNoBtn").addEventListener("click", closeLeaveConfirm);
+      $("leaveYesBtn").addEventListener("click", function(){
+        closeLeaveConfirm();
+        // Local: ends the match and returns to setup.
+        // Online: backToSetup -> leaveRoom() marks my seat disconnected in
+        // Firebase — the same signal as a dropped connection — so the
+        // existing exit rules fire for everyone still in the room
+        // (2 players: the other player wins; 3-4: computer takes my seat).
+        backToSetup();
       });
-      $("changeBtn").addEventListener("click", backToSetup);
       $("newGameBtn").addEventListener("click", backToSetup);
       $("playAgainBtn").addEventListener("click", function(){
         if(online){ if(isHost) hostRestart(); return; }
         $("winOverlay").classList.remove("show");
-        $("restartBtn").click();
+        restartLocalMatch();
       });
       $("winSetupBtn").addEventListener("click", backToSetup);
       $("soundBtn").addEventListener("click", function(){
@@ -1349,6 +1374,7 @@
         roomRef.on("value", onRoomSnapshot);
         $("setupCard").hidden = true;
         $("gameArea").hidden = true;
+        $("newGameBtn").style.display = "none";
         $("lobbyCard").hidden = false;
         $("lobbyCode").textContent = code;
         var inviteEl = $("inviteLink");
@@ -1530,7 +1556,7 @@
         $("setupCard").hidden = true;
         $("gameArea").hidden = false;
         $("onlineBar").style.display = "flex";
-        $("underbar").style.display = "none";
+        $("underbar").style.display = "";
         $("footNote").textContent = "Online match — everyone sees every move live. Only the player whose turn it is can roll and move.";
         $("winOverlay").classList.remove("show");
         $("roomCodeLabel").textContent = roomCode;
@@ -1721,7 +1747,7 @@
       $("joinCode").addEventListener("keydown", function(e){ if(e.key === "Enter") joinRoom(); });
       $("lobbyStartBtn").addEventListener("click", hostStart);
       $("lobbyLeaveBtn").addEventListener("click", backToSetup);
-      $("leaveRoomBtn").addEventListener("click", backToSetup);
+      $("leaveRoomBtn").addEventListener("click", openLeaveConfirm);
 
       renderSetupRows();
     })();
