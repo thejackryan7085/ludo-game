@@ -131,16 +131,18 @@
         box-shadow:0 20px 50px rgba(0,0,0,.6), 0 0 0 2px rgba(255,255,255,.12);
       }
       .board{ position:relative; width:100%; aspect-ratio:1/1; border-radius:12px; overflow:hidden; background:#f8fafc; }
-      .cell{ position:absolute; border:1px solid #d9e0ea; background:#fff; display:flex; align-items:center; justify-content:center; }
-      .cell .star{ font-size:clamp(8px,2.6vw,15px); color:rgba(20,30,50,.55); line-height:1; pointer-events:none; }
-      .yard{ position:absolute; display:flex; align-items:center; justify-content:center; }
+      .cell{ position:absolute; border:1px solid #c2cfe0; background:#fff; display:flex; align-items:center; justify-content:center; box-shadow:inset 0 1px 0 rgba(255,255,255,.6); }
+      .cell .star{ font-size:clamp(10px,3vw,17px); font-weight:900; color:rgba(15,23,42,.75); line-height:1; pointer-events:none; }
+      .cell.home-cell{ box-shadow:inset 0 0 0 2px rgba(255,255,255,.55), inset 0 -5px 0 rgba(0,0,0,.16); border-color:rgba(15,23,42,.3); }
+      .cell.start-cell{ box-shadow:inset 0 0 0 2px rgba(255,255,255,.5), inset 0 -4px 0 rgba(0,0,0,.14); }
+      .yard{ position:absolute; display:flex; align-items:center; justify-content:center; box-shadow:inset -12px -14px 0 rgba(0,0,0,.10), inset 10px 12px 0 rgba(255,255,255,.13), inset 0 0 0 2px rgba(0,0,0,.06); }
       .yard-inner{ width:68%; height:68%; background:#fff; border-radius:14%; border:1px solid rgba(20,30,50,.18); position:relative; box-shadow:0 2px 8px rgba(0,0,0,.18), inset 0 0 0 2px rgba(0,0,0,.03); }
       .spot{ position:absolute; width:31%; height:31%; border-radius:50%; transform:translate(-50%,-50%); border:2px solid rgba(0,0,0,.15); }
       .center-home{ position:absolute; left:40%; top:40%; width:20%; height:20%; }
       .token{
         position:absolute; width:6.4%; aspect-ratio:1/1; border-radius:50%; z-index:5; min-height:0;
         transform:translate(-50%,-50%); cursor:default;
-        border:2px solid #fff; box-shadow:0 2px 5px rgba(0,0,0,.45), inset -3px -5px 0 rgba(0,0,0,.22), inset 3px 4px 0 rgba(255,255,255,.4);
+        border:2px solid #fff; box-shadow:0 3px 7px rgba(0,0,0,.5), inset -3px -5px 0 rgba(0,0,0,.28), inset 3px 4px 0 rgba(255,255,255,.5);
         transition:left .16s ease, top .16s ease, width .15s, height .15s;
         display:flex; align-items:center; justify-content:center;
       }
@@ -198,8 +200,16 @@
         color:var(--card-ink); border:1px solid var(--gold-line); border-radius:16px;
         padding:26px 22px; max-width:420px; width:100%; text-align:center; box-shadow:var(--shadow);
       }
-      .win-card .trophy{ font-size:3rem; }
-      .win-card h2{ font-family:"Inter",sans-serif; margin:6px 0 4px; font-size:1.6rem; font-weight:900; color:#fde047; }
+      .win-card{ position:relative; overflow:hidden; }
+      .win-card::before{
+        content:""; position:absolute; top:0; left:-80%; width:45%; height:100%; pointer-events:none;
+        background:linear-gradient(100deg, transparent, rgba(255,255,255,.13), transparent);
+        transform:skewX(-18deg); animation:cardShine 3s ease-in-out infinite;
+      }
+      @keyframes cardShine{ 0%,55%{ left:-80%; } 100%{ left:135%; } }
+      .win-card .trophy{ font-size:3.8rem; display:inline-block; animation:trophyBounce 1.7s ease-in-out infinite; filter:drop-shadow(0 0 16px rgba(253,224,71,.7)); }
+      @keyframes trophyBounce{ 0%,100%{ transform:translateY(0) rotate(-4deg) scale(1); } 30%{ transform:translateY(-11px) rotate(4deg) scale(1.09); } 60%{ transform:translateY(0) rotate(0deg) scale(1); } }
+      .win-card h2{ font-family:"Inter",sans-serif; margin:6px 0 4px; font-size:2.05rem; font-weight:900; color:#fde047; text-shadow:0 2px 16px rgba(253,224,71,.5); letter-spacing:.01em; }
       .win-card p{ color:var(--muted); font-weight:600; margin:0 0 12px; }
       .rank-list{ text-align:left; margin:0 auto 16px; max-width:280px; font-weight:700; }
       .rank-list div{ padding:7px 10px; border-radius:10px; background:rgba(7,15,43,.6); border:1px solid rgba(147,197,253,.2); margin-bottom:6px; display:flex; justify-content:space-between; }
@@ -294,13 +304,17 @@
       .pod.mirrored .pdots{ justify-content:flex-end; }
       .pod.turn{
         border-color:#fde047;
-        box-shadow:0 0 0 3px rgba(253,224,71,.22), 0 8px 24px rgba(250,204,21,.30);
-        animation:turnPulse 1.2s ease-in-out infinite;
+        box-shadow:0 0 0 3px rgba(253,224,71,.28), 0 8px 24px rgba(250,204,21,.35);
+        animation:turnGlow 1.4s ease-in-out infinite;
+      }
+      @keyframes turnGlow{
+        0%,100%{ box-shadow:0 0 0 2px rgba(253,224,71,.25), 0 6px 18px rgba(250,204,21,.25); }
+        50%{ box-shadow:0 0 0 5px rgba(253,224,71,.45), 0 10px 28px rgba(250,204,21,.5); }
       }
       .pod.done{ opacity:.8; }
       .pod.disc{ opacity:.45; filter:grayscale(.5); }
       .pod .avatar{
-        width:36px; height:36px; flex:0 0 auto; border-radius:10px; font-size:1.2rem;
+        width:42px; height:42px; flex:0 0 auto; border-radius:12px; font-size:1.45rem;
         display:flex; align-items:center; justify-content:center;
         border:1.5px solid rgba(255,255,255,.25); box-shadow:inset 0 1px 0 rgba(255,255,255,.25);
       }
@@ -429,7 +443,7 @@
         .pods-top{ margin-bottom:6px; }
         .pods-bottom{ margin-top:6px; }
         .pod{ padding:5px 6px; gap:5px; border-radius:11px; border-width:1.5px; }
-        .pod .avatar{ width:28px; height:28px; font-size:.95rem; border-radius:8px; }
+        .pod .avatar{ width:32px; height:32px; font-size:1.05rem; border-radius:9px; }
         .pod .pname{ font-size:.76rem; }
         .pod .pmeta{ gap:5px; margin-top:3px; }
         .pod .badge{ font-size:.52rem; padding:2px 5px; }
@@ -441,12 +455,93 @@
         .dicebar{ padding:10px; gap:10px; margin-top:8px; }
         .roll-btn{ padding:11px 16px; }
         .reaction-bar{ gap:6px; padding:7px 8px; margin-top:6px; }
-        .reaction-btn{ min-height:36px; min-width:38px; padding:4px 8px; font-size:1.05rem; }
+        .reaction-btn{ min-height:40px; min-width:40px; padding:4px 8px; font-size:1.05rem; }
         .reaction-btn.chip{ font-size:.78rem; padding:4px 10px; }
         .onlinebar{ padding:8px 10px; font-size:.88rem; gap:6px 10px; }
       }
+      /* ---------- Polish pack: dice landing, six celebration, capture burst, token hop ---------- */
+      .btn, .dice, .pod-dice, .token, .reaction-btn, .cp-swatch{ touch-action:manipulation; }
+      .dice.landed{ animation:diceLand .38s ease-out; }
+      .pod-dice.landed{ animation:diceLand .38s ease-out; }
+      @keyframes diceLand{ 0%{ transform:scale(1); } 35%{ transform:scale(1.17) rotate(3deg); } 65%{ transform:scale(.93); } 100%{ transform:scale(1); } }
+      .dice.six-flash{ animation:sixFlash .65s ease-out; }
+      @keyframes sixFlash{ 0%{ box-shadow:0 4px 0 #b45309, 0 0 0 0 rgba(253,224,71,.95), 0 0 22px 6px rgba(253,224,71,.8); } 100%{ box-shadow:0 4px 0 #94a3b8, 0 0 0 26px rgba(253,224,71,0), 0 0 0 0 rgba(253,224,71,0); } }
+      .six-pop{
+        position:fixed; z-index:70; pointer-events:none; font-family:"Inter",sans-serif; font-weight:900; font-size:2.1rem; color:#fde047;
+        text-shadow:0 2px 0 #92400e, 0 0 18px rgba(253,224,71,.85);
+        animation:sixPopAnim .85s ease-out forwards;
+      }
+      @keyframes sixPopAnim{ 0%{ opacity:0; transform:translate(-50%,-30%) scale(.4); } 25%{ opacity:1; transform:translate(-50%,-65%) scale(1.3); } 100%{ opacity:0; transform:translate(-50%,-150%) scale(1); } }
+      .token.hopping{ animation:hopStep .3s ease-in-out infinite alternate; z-index:7; }
+      @keyframes hopStep{ from{ margin-top:0; } to{ margin-top:-7px; } }
+      .token.returning{ transition:left .55s cubic-bezier(.45,0,.55,1), top .55s cubic-bezier(.45,0,.55,1); z-index:6; }
+      .capture-burst{ position:absolute; z-index:9; width:13.4%; aspect-ratio:1/1; transform:translate(-50%,-50%); pointer-events:none; }
+      .capture-burst .ring{ position:absolute; inset:0; border-radius:50%; border:3px solid #fff; animation:burstRing .55s ease-out forwards; }
+      @keyframes burstRing{ from{ transform:scale(.3); opacity:1; } to{ transform:scale(1.55); opacity:0; } }
+      .capture-burst .spark{ position:absolute; left:50%; top:50%; width:8px; height:8px; margin:-4px 0 0 -4px; border-radius:50%; animation:sparkFly .55s ease-out forwards; }
+      @keyframes sparkFly{ from{ transform:translate(0,0) scale(1); opacity:1; } to{ transform:translate(var(--dx,0), var(--dy,0)) scale(.3); opacity:0; } }
+      .pod .phome-count{
+        font-size:.7rem; font-weight:800; color:#fde047; white-space:nowrap;
+        background:rgba(253,224,71,.14); border:1px solid rgba(253,224,71,.4); border-radius:999px; padding:2px 6px;
+      }
+      .roll-btn:active{ transform:scale(.93); }
+      @media (max-width:360px){
+        .pod .pdots{ display:none; }
+        .pod .pname{ font-size:.7rem; }
+        .pod-dice{ width:34px; height:34px; }
+      }
+      /* ---------- In-game chat (online rooms only) ---------- */
+      .chat-btn{ position:relative; }
+      .chat-badge{
+        position:absolute; top:-7px; right:-7px; z-index:2;
+        min-width:22px; height:22px; padding:0 6px; border-radius:999px;
+        background:#dc2626; color:#fff; border:2px solid #0c173e;
+        font-size:.72rem; font-weight:800; line-height:18px; text-align:center;
+        box-shadow:0 3px 8px rgba(0,0,0,.45);
+      }
+      .chat-badge[hidden]{ display:none !important; }
+      .chat-panel{
+        position:fixed; left:50%; bottom:0; z-index:65;
+        width:min(600px, 100%); height:min(55vh, 500px);
+        transform:translateX(-50%) translateY(105%);
+        transition:transform .28s ease;
+        display:flex; flex-direction:column;
+        background:linear-gradient(180deg, rgba(23,42,102,.98) 0%, rgba(10,19,52,.99) 100%);
+        border:1px solid rgba(251,191,36,.45); border-bottom:0;
+        border-radius:18px 18px 0 0;
+        box-shadow:0 -14px 44px rgba(0,0,0,.6);
+        padding:12px 12px calc(12px + env(safe-area-inset-bottom, 0px));
+      }
+      .chat-panel.open{ transform:translateX(-50%) translateY(0); }
+      .chat-head{ display:flex; align-items:center; gap:8px; padding:2px 2px 10px; border-bottom:1px solid rgba(147,197,253,.2); }
+      .chat-head .chat-title{ font-weight:900; font-size:1.02rem; color:#fde047; }
+      .chat-head .chat-room{ font-weight:700; font-size:.8rem; color:var(--muted); }
+      .chat-close{
+        margin-left:auto; width:38px; height:38px; min-height:38px; flex:0 0 auto;
+        border-radius:10px; border:1px solid rgba(147,197,253,.35); cursor:pointer;
+        background:rgba(30,58,138,.55); color:#dbeafe; font-size:1rem; font-weight:800;
+        display:flex; align-items:center; justify-content:center;
+      }
+      .chat-close:active{ transform:scale(.94); }
+      .chat-msgs{ flex:1 1 auto; overflow-y:auto; padding:10px 2px; display:flex; flex-direction:column; gap:8px; -webkit-overflow-scrolling:touch; }
+      .chat-empty{ text-align:center; color:var(--muted); font-weight:600; font-size:.9rem; padding:18px 10px; line-height:1.5; }
+      .chat-msg{ max-width:82%; padding:7px 10px 6px; border-radius:13px; background:rgba(30,58,138,.45); border:1px solid rgba(147,197,253,.22); align-self:flex-start; }
+      .chat-msg.mine{ align-self:flex-end; background:rgba(245,158,11,.16); border-color:rgba(251,191,36,.4); border-bottom-right-radius:5px; }
+      .chat-msg:not(.mine){ border-bottom-left-radius:5px; }
+      .chat-msg .cm-head{ display:flex; align-items:baseline; gap:7px; margin-bottom:1px; }
+      .chat-msg .cm-name{ font-weight:800; font-size:.76rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:150px; }
+      .chat-msg .cm-time{ font-size:.66rem; font-weight:600; color:rgba(191,219,254,.65); white-space:nowrap; }
+      .chat-msg .cm-text{ font-size:.94rem; font-weight:500; line-height:1.4; color:#f1f5f9; overflow-wrap:anywhere; white-space:pre-wrap; }
+      .chat-input-row{ display:flex; gap:8px; padding-top:10px; border-top:1px solid rgba(147,197,253,.2); }
+      .chat-input-row input[type="text"]{
+        flex:1 1 auto; min-width:0; border:1px solid var(--line); border-radius:11px; padding:9px 12px;
+        font:inherit; font-weight:600; background:rgba(7,15,43,.7); color:#f8fafc; min-height:46px;
+      }
+      .chat-input-row .btn{ flex:0 0 auto; min-height:46px; padding:9px 18px; border-radius:11px; }
       @media (prefers-reduced-motion: reduce){
+        .chat-panel{ transition:none; }
         .token.movable, .pchip.turn, .dice.rolling, .dice.can-roll{ animation:none; }
+        .pod.turn, .win-card .trophy, .win-card::before, .token.hopping, .dice.landed, .pod-dice.landed, .dice.six-flash, .capture-burst .ring, .capture-burst .spark, .six-pop{ animation:none; }
         .reaction-bubble{ transition:none; }
       }
     </style>
@@ -543,6 +638,7 @@
         </label>
         <p class="sub" id="lobbyHint" style="margin-top:12px;">Waiting for players…</p>
         <button class="btn btn-main start" id="lobbyStartBtn" type="button" disabled>▶ Start game</button>
+        <button class="btn btn-line chat-btn" id="lobbyChatBtn" type="button" style="width:100%; margin-top:8px;">💬 Chat<span class="chat-badge" id="lobbyChatBadge" hidden>0</span></button>
         <button class="btn btn-line" id="lobbyLeaveBtn" type="button" style="width:100%; margin-top:8px;">Leave room</button>
       </section>
 
@@ -580,6 +676,7 @@
           <button class="btn btn-main roll-btn" id="rollBtn" type="button">🎲 Roll</button>
         </div>
         <div class="underbar" id="underbar">
+          <button class="btn btn-ghost chat-btn" id="gameChatBtn" type="button" hidden>💬 Chat<span class="chat-badge" id="gameChatBadge" hidden>0</span></button>
           <button class="btn btn-ghost" id="leaveBtn" type="button">🚪 Leave</button>
         </div>
         <p class="foot-note" id="footNote">Pass &amp; play: hand the device to the next player on their turn.</p>
@@ -607,6 +704,21 @@
         <p>Are you sure you want to leave the game?</p>
         <button class="btn btn-main" id="leaveYesBtn" type="button" style="width:100%; min-height:52px;">Yes, leave</button>
         <button class="btn btn-ghost" id="leaveNoBtn" type="button" style="width:100%; margin-top:8px; color:var(--card-ink); border-color:var(--line); background:transparent;">No</button>
+      </div>
+    </div>
+    <!-- CHAT (online rooms only) -->
+    <div class="chat-panel" id="chatPanel" role="dialog" aria-label="Room chat" aria-hidden="true">
+      <div class="chat-head">
+        <span class="chat-title">💬 Room chat</span>
+        <span class="chat-room" id="chatRoomLabel"></span>
+        <button class="chat-close" id="chatCloseBtn" type="button" aria-label="Close chat">✕</button>
+      </div>
+      <div class="chat-msgs" id="chatMessages">
+        <div class="chat-empty" id="chatEmpty">No messages yet — say hello to your friends! 👋</div>
+      </div>
+      <div class="chat-input-row">
+        <input type="text" id="chatInput" maxlength="200" placeholder="Type a message…" aria-label="Chat message" autocomplete="off" />
+        <button class="btn btn-main" id="chatSendBtn" type="button">Send</button>
       </div>
     </div>
     <div class="toast" id="toast"></div>
@@ -659,6 +771,10 @@
       var podEls = {};          // config slot -> pod element
       var activeReactions = {}; // config slot -> {name, text, until}
       var lastReactionAt = 0, reactionsRef = null, reactionListenerOn = false;
+      // ----- Chat (online rooms only, Firebase rooms/<code>/chat) -----
+      var chatRef = null, chatQuery = null, chatListenerOn = false;
+      var chatOpen = false, chatUnread = 0, lastChatSentAt = 0;
+      var chatAttachTs = 0, chatHistoryDone = false;
       var REACTION_TEXTS = ["😂","🔥","😱","👏","Nice!","Oops!","GG!"];
       var vibrateLastTurn = -1; // last turn slot seen, for my-turn vibration
       var RANK_MEDALS = ["🥇","🥈","🥉","4️⃣"];
@@ -692,6 +808,7 @@
       function sndCapture(){ beep(220,.16,"sawtooth",.1); setTimeout(function(){beep(150,.2,"sawtooth",.1);},90); }
       function sndHome(){ [523,659,784,1046].forEach(function(f,i){ setTimeout(function(){beep(f,.14,"sine",.1);}, i*90); }); }
       function sndWin(){ [523,659,784,1046,784,1046,1318].forEach(function(f,i){ setTimeout(function(){beep(f,.2,"triangle",.12);}, i*120); }); }
+      function sndSix(){ [784,988,1175,1568].forEach(function(f,i){ setTimeout(function(){beep(f,.13,"triangle",.11);}, i*70); }); }
 
       function toast(msg, ms){
         toastEl.textContent = msg; toastEl.classList.add("show");
@@ -743,12 +860,13 @@
           }
           var star = !!SAFE[i];
           var d = cellDiv(rc[0], rc[1], bg, star);
+          if(PLAYERS.some(function(p){ return p.start === i; })) d.classList.add("start-cell");
           if(bg && star) d.querySelector(".star").style.color = "rgba(255,255,255,.85)";
           if(ENTRY_TINT.hasOwnProperty(i) && !SAFE[i]) d.style.opacity = ".55";
         });
         // home columns
         PLAYERS.forEach(function(p){
-          p.home.forEach(function(rc){ cellDiv(rc[0], rc[1], p.color, false); });
+          p.home.forEach(function(rc){ cellDiv(rc[0], rc[1], p.color, false).classList.add("home-cell"); });
         });
         // center triangles (SVG)
         var svg = document.createElementNS("http://www.w3.org/2000/svg","svg");
@@ -786,14 +904,44 @@
       }
 
       // ---------- Positioning ----------
-      function tokenXY(slot, ti){
-        var cp = config[slot], p = PLAYERS[cp.pi], prog = tokens[slot][ti];
+      function xyFor(slot, ti, prog){
+        var cp = config[slot], p = PLAYERS[cp.pi];
         if(prog === -1){ var s = p.spots[ti]; return [s[0] + .5, s[1] + .5]; }
         if(prog >= 0 && prog <= 50){ var g = (p.start + prog) % 52; return [PATH[g][0] + .5, PATH[g][1] + .5]; }
         if(prog >= 51 && prog <= 55){ var h = p.home[prog - 51]; return [h[0] + .5, h[1] + .5]; }
         // finished: cluster near centre triangle of the player
         var c = p.center, off = [[-.45,-.45],[.45,-.45],[-.45,.45],[.45,.45]][ti];
         return [c[0] + off[0]*.55, c[1] + off[1]*.55];
+      }
+      function tokenXY(slot, ti){ return xyFor(slot, ti, tokens[slot][ti]); }
+      // Logical [row, col] centre -> on-screen % position (same rotation renderTokens uses).
+      function displayPct(r, c){
+        var dcell = dispCell(Math.floor(r), Math.floor(c));
+        return [ (dcell[1] + (r - Math.floor(r))) * 100/15, (dcell[0] + (1 - (c - Math.floor(c)))) * 100/15 ];
+      }
+      // Capture effect: expanding ring + particle sparks in the capturer's colour.
+      function spawnCaptureBurst(r, c, color){
+        try{
+          var xy = displayPct(r, c);
+          var burst = document.createElement("div");
+          burst.className = "capture-burst";
+          burst.style.left = xy[0] + "%"; burst.style.top = xy[1] + "%";
+          var ring = document.createElement("div");
+          ring.className = "ring"; ring.style.borderColor = color;
+          burst.appendChild(ring);
+          var bw = boardEl.clientWidth || 300;
+          for(var i=0;i<8;i++){
+            var sp = document.createElement("div");
+            sp.className = "spark"; sp.style.background = color;
+            var ang = (Math.PI * 2 * i) / 8 + Math.random() * .5;
+            var dist = bw * (0.05 + Math.random() * 0.05);
+            sp.style.setProperty("--dx", (Math.cos(ang) * dist).toFixed(1) + "px");
+            sp.style.setProperty("--dy", (Math.sin(ang) * dist).toFixed(1) + "px");
+            burst.appendChild(sp);
+          }
+          boardEl.appendChild(burst);
+          setTimeout(function(){ burst.remove(); }, 650);
+        }catch(e){}
       }
       function renderTokens(){
         // group by cell for stacking offsets
@@ -857,6 +1005,7 @@
           el.classList.toggle("six", v === 6);
           el.classList.toggle("can-roll", isCur && phase === "roll" && !!config[slot] && config[slot].type === "human");
           el.classList.toggle("rolling", isCur && diceEl.classList.contains("rolling"));
+          el.classList.toggle("landed", isCur && diceEl.classList.contains("landed"));
         });
       }
       drawDice(6);
@@ -888,7 +1037,8 @@
           '<div class="pinfo">' +
             '<div class="pname">' + escapeHtml(cp.name) + (showDisc ? " 📴" : "") + '</div>' +
             '<div class="pmeta"><span class="badge ' + badge.cls + '">' + (finished[slot] ? ordinal(ranks.indexOf(slot) + 1).toUpperCase() + " PLACE" : badge.text) + '</span>' +
-            '<span class="pdots">' + dots + '</span></div>' +
+            '<span class="pdots">' + dots + '</span>' +
+            '<span class="phome-count" title="Tokens home">🏠×' + homeCount + '</span></div>' +
           '</div>';
         podEls[slot] = pod;
         var pd = document.createElement("div");
@@ -997,6 +1147,120 @@
       function detachReactions(){
         if(reactionsRef){ try{ reactionsRef.off(); }catch(e){} }
         reactionsRef = null; reactionListenerOn = false; activeReactions = {};
+      }
+      // ---------- Chat (online rooms only, via Firebase) ----------
+      // Lives entirely under rooms/<code>/chat — it never touches the game
+      // state node, the turn timer, or the reconnect/seat data.
+      function updateChatBadges(){
+        ["lobbyChatBadge", "gameChatBadge"].forEach(function(id){
+          var b = $(id); if(!b) return;
+          b.hidden = chatUnread <= 0;
+          b.textContent = chatUnread > 99 ? "99+" : String(chatUnread);
+        });
+      }
+      function scrollChatToBottom(){
+        var list = $("chatMessages"); if(!list) return;
+        list.scrollTop = list.scrollHeight;
+      }
+      function setChatOpen(open){
+        chatOpen = !!open;
+        var panel = $("chatPanel"); if(!panel) return;
+        panel.classList.toggle("open", chatOpen);
+        panel.setAttribute("aria-hidden", chatOpen ? "false" : "true");
+        if(chatOpen){
+          chatUnread = 0; updateChatBadges();
+          scrollChatToBottom();
+          setTimeout(scrollChatToBottom, 300); // again once the slide-up settles
+        }
+      }
+      function toggleChat(){ setChatOpen(!chatOpen); }
+      function chatTimeLabel(ts){
+        try{
+          var d = new Date(ts);
+          var h = d.getHours(), m = d.getMinutes();
+          var ap = h >= 12 ? "PM" : "AM"; h = h % 12; if(h === 0) h = 12;
+          return h + ":" + (m < 10 ? "0" : "") + m + " " + ap;
+        }catch(e){ return ""; }
+      }
+      function renderChatMessage(m){
+        var list = $("chatMessages"); if(!list) return;
+        var empty = $("chatEmpty"); if(empty) empty.remove();
+        var seat = (typeof m.seat === "number") ? m.seat : -1;
+        var mine = m.cid ? (m.cid === clientId) : (seat >= 0 && seat === mySeat);
+        var wrap = document.createElement("div");
+        wrap.className = "chat-msg" + (mine ? " mine" : "");
+        var head = document.createElement("div"); head.className = "cm-head";
+        var nameEl = document.createElement("span"); nameEl.className = "cm-name";
+        nameEl.textContent = mine ? "You" : (m.name || "Player");
+        if(seat >= 0 && seat < 4) nameEl.style.color = PLAYERS[seat].color;
+        else if(mine) nameEl.style.color = "#fde047";
+        var timeEl = document.createElement("span"); timeEl.className = "cm-time";
+        timeEl.textContent = m.ts ? chatTimeLabel(m.ts) : "";
+        head.appendChild(nameEl); head.appendChild(timeEl);
+        var body = document.createElement("div"); body.className = "cm-text";
+        body.textContent = m.text; // strictly text — never HTML
+        wrap.appendChild(head); wrap.appendChild(body);
+        list.appendChild(wrap);
+        if(chatOpen) scrollChatToBottom();
+      }
+      function onChatAdded(snap){
+        var m = snap.val(); if(!m) return;
+        if(typeof m.text !== "string") return;
+        var text = m.text.trim();
+        if(!text) return;
+        m.text = text.slice(0, 200);
+        renderChatMessage(m);
+        // Unread badge: only genuinely new messages (not the history replay
+        // on attach, and never my own) while the panel is closed.
+        var mine = m.cid ? (m.cid === clientId) : (typeof m.seat === "number" && m.seat === mySeat);
+        var isHistory = !chatHistoryDone || (m.ts && m.ts < chatAttachTs - 1500);
+        if(!chatOpen && !mine && !isHistory){
+          chatUnread++;
+          updateChatBadges();
+        }
+      }
+      function attachChat(){
+        if(!roomRef || chatListenerOn) return;
+        chatRef = roomRef.child("chat");
+        chatAttachTs = Date.now(); chatHistoryDone = false;
+        chatUnread = 0; updateChatBadges();
+        var list = $("chatMessages");
+        if(list) list.innerHTML = '<div class="chat-empty" id="chatEmpty">No messages yet — say hello to your friends! 👋</div>';
+        var rl = $("chatRoomLabel"); if(rl) rl.textContent = roomCode ? ("Room " + roomCode) : "";
+        chatQuery = chatRef.limitToLast(30); // recent history only
+        chatQuery.on("child_added", onChatAdded);
+        chatListenerOn = true;
+        setTimeout(function(){ chatHistoryDone = true; }, 1200);
+      }
+      function detachChat(){
+        if(chatQuery){ try{ chatQuery.off(); }catch(e){} }
+        chatQuery = null; chatRef = null; chatListenerOn = false;
+        chatUnread = 0; updateChatBadges();
+        setChatOpen(false);
+        var list = $("chatMessages");
+        if(list) list.innerHTML = '<div class="chat-empty" id="chatEmpty">No messages yet — say hello to your friends! 👋</div>';
+      }
+      function myChatName(){
+        if(gameEntered && mySlot >= 0 && config[mySlot] && config[mySlot].name) return config[mySlot].name;
+        return myOnlineName();
+      }
+      function sendChat(){
+        if(!online || !chatRef || mySeat < 0) return;
+        var input = $("chatInput"); if(!input) return;
+        var text = (input.value || "").trim().slice(0, 200);
+        if(!text) return;
+        var now = Date.now();
+        if(now - lastChatSentAt < 1000){ toast("Slow down 😅 — one message per second", 1200); return; }
+        lastChatSentAt = now;
+        input.value = "";
+        try{
+          chatRef.push({
+            seat: mySeat, slot: mySlot,
+            name: myChatName(),
+            text: text, ts: now, cid: clientId
+          });
+        }catch(e){ toast("Message could not be sent — check your connection"); }
+        input.focus();
       }
       function escapeHtml(s){
         return String(s).replace(/[&<>"']/g, function(ch){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]; });
@@ -1127,21 +1391,44 @@
         forceDrive = false;
         busy = true; phase = "anim";
         sndRoll();
-        diceEl.classList.add("rolling");
-        var n = 0;
-        var iv = setInterval(function(){
-          drawDice(1 + Math.floor(Math.random()*6));
-          if(++n >= 7){
-            clearInterval(iv);
-            diceEl.classList.remove("rolling");
-            diceVal = 1 + Math.floor(Math.random()*6);
-            lastDice[turn] = diceVal;
-            drawDice(diceVal);
-            busy = false;
-            afterRoll();
-          }
-        }, 70);
         rollBtn.disabled = true;
+        rollBtn.textContent = "🎲 Rolling…";
+        diceEl.classList.add("rolling");
+        paintPodDice();
+        // Ease-out tumble: faces change fast at first, then settle; the dice
+        // lands with a small bounce. Total ≈ 0.75s, button locked throughout.
+        var delays = [55, 55, 65, 78, 92, 110, 132, 158], step = 0;
+        (function tumble(){
+          if(step < delays.length){
+            drawDice(1 + Math.floor(Math.random()*6));
+            setTimeout(tumble, delays[step++]);
+            return;
+          }
+          diceEl.classList.remove("rolling");
+          diceVal = 1 + Math.floor(Math.random()*6);
+          lastDice[turn] = diceVal;
+          diceEl.classList.add("landed");
+          drawDice(diceVal);
+          setTimeout(function(){ diceEl.classList.remove("landed"); paintPodDice(); }, 420);
+          if(diceVal === 6) sixCelebration();
+          busy = false;
+          rollBtn.textContent = "🎲 Roll";
+          afterRoll();
+        })();
+      }
+      function sixCelebration(){
+        sndSix();
+        diceEl.classList.add("six-flash");
+        setTimeout(function(){ diceEl.classList.remove("six-flash"); }, 680);
+        try{
+          var r = diceEl.getBoundingClientRect();
+          var pop = document.createElement("div");
+          pop.className = "six-pop"; pop.textContent = "6!";
+          pop.style.left = (r.left + r.width / 2) + "px";
+          pop.style.top = r.top + "px";
+          document.body.appendChild(pop);
+          setTimeout(function(){ pop.remove(); }, 900);
+        }catch(e){}
       }
       function afterRoll(){
         var cp = current();
@@ -1195,6 +1482,11 @@
           return setTimeout(function(){ finishMove(slot, ti, false, true); }, 320);
         }
         var target = from + diceVal, step = from;
+        // Hop cell-by-cell; longer moves step a little faster so the whole
+        // move animation stays under ~0.9s.
+        var stepMs = diceVal >= 5 ? 125 : diceVal >= 3 ? 150 : 170;
+        var hopEl = tokenEls[slot][ti];
+        if(hopEl){ hopEl.classList.add("hopping"); hopEl.style.animationDuration = (stepMs * 2) + "ms"; }
         var iv = setInterval(function(){
           step++;
           tokens[slot][ti] = step;
@@ -1202,11 +1494,12 @@
           if(step >= target){
             clearInterval(iv);
             setTimeout(function(){
+              if(hopEl){ hopEl.classList.remove("hopping"); hopEl.style.animationDuration = ""; }
               var captured = resolveLanding(slot, ti);
               finishMove(slot, ti, captured, false);
             }, 140);
           }
-        }, 170);
+        }, stepMs);
       }
       function resolveLanding(slot, ti){
         var cp = config[slot], p = PLAYERS[cp.pi], prog = tokens[slot][ti];
@@ -1220,18 +1513,25 @@
           for(var bt=0; bt<4; bt++){ if(globalIdx(bs, tokens[bs][bt]) === g) bn++; }
           if(bn >= 2) return false;
         }
-        var hit = false;
+        var hit = false, hitEls = [];
         config.forEach(function(ocp, oslot){
           if(oslot === slot) return;
           var op = PLAYERS[ocp.pi];
           for(var oti=0; oti<4; oti++){
             var oprog = tokens[oslot][oti];
             if(oprog >= 0 && oprog <= 50 && (op.start + oprog) % 52 === g){
+              var oel = tokenEls[oslot] && tokenEls[oslot][oti];
+              if(oel){ oel.classList.add("returning"); hitEls.push(oel); }
               tokens[oslot][oti] = -1; hit = true;
             }
           }
         });
-        if(hit){ sndCapture(); renderTokens(); }
+        if(hit){
+          sndCapture(); renderTokens();
+          var cxy = tokenXY(slot, ti);
+          spawnCaptureBurst(cxy[0], cxy[1], p.color);
+          setTimeout(function(){ hitEls.forEach(function(e2){ e2.classList.remove("returning"); }); }, 650);
+        }
         return hit;
       }
       function finishMove(slot, ti, captured, broughtOut){
@@ -1353,18 +1653,25 @@
       // ---------- Win ----------
       function confetti(){
         if(window.confetti){
-          try{ window.confetti({ particleCount:110, spread:80, origin:{ y:.55 }, colors:["#fde047","#f59e0b","#2563eb","#93c5fd","#ffffff"] }); }catch(e){}
+          var goldColors = ["#fde047","#f59e0b","#fbbf24","#2563eb","#93c5fd","#ffffff"];
+          try{ window.confetti({ particleCount:180, spread:100, origin:{ y:.55 }, colors:goldColors }); }catch(e){}
+          setTimeout(function(){
+            try{
+              window.confetti({ particleCount:90, angle:60, spread:70, origin:{ x:0, y:.7 }, colors:goldColors });
+              window.confetti({ particleCount:90, angle:120, spread:70, origin:{ x:1, y:.7 }, colors:goldColors });
+            }catch(e){}
+          }, 350);
         }
         var colors = ["#fde047","#f59e0b","#2563eb","#93c5fd"];
-        for(var i=0;i<70;i++){
+        for(var i=0;i<110;i++){
           var c = document.createElement("div");
           c.className = "confetti";
           c.style.left = Math.random()*100 + "vw";
           c.style.background = colors[i % 4];
-          c.style.animationDuration = (1.6 + Math.random()*1.8) + "s";
-          c.style.animationDelay = (Math.random()*0.5) + "s";
+          c.style.animationDuration = (2 + Math.random()*2.2) + "s";
+          c.style.animationDelay = (Math.random()*0.7) + "s";
           document.body.appendChild(c);
-          (function(el){ setTimeout(function(){ el.remove(); }, 4200); })(c);
+          (function(el){ setTimeout(function(){ el.remove(); }, 5600); })(c);
         }
       }
       function showWin(){
@@ -1470,6 +1777,7 @@
         if(active.every(function(a){ return a.type === "cpu"; })){ $("setupErr").textContent = "At least one player must be Human."; return; }
         $("setupErr").textContent = "";
         var rbl = $("reactionBar"); if(rbl) rbl.hidden = true; // no reactions in local pass-and-play
+        var gcb3 = $("gameChatBtn"); if(gcb3) gcb3.hidden = true; // no chat in local pass-and-play
         vibrateLastTurn = -1;
         config = active;
         lastDice = config.map(function(){ return 0; });
@@ -1733,6 +2041,7 @@
         });
         roomRef.on("value", onRoomSnapshot);
         attachReactions();
+        attachChat();
         $("setupCard").hidden = true;
         $("gameArea").hidden = true;
         $("newGameBtn").style.display = "none";
@@ -1749,6 +2058,8 @@
         // devices apply the exit rules immediately, and clear my saved token.
         clearReconnect(); stopTurnTimer();
         detachReactions();
+        detachChat();
+        var gcb = $("gameChatBtn"); if(gcb) gcb.hidden = true;
         var rbx = $("reactionBar"); if(rbx) rbx.hidden = true;
         vibrateLastTurn = -1;
         if(awayTicker){ clearInterval(awayTicker); awayTicker = null; }
@@ -1963,6 +2274,7 @@
         gameEntered = true;
         vibrateLastTurn = -1;
         var rb = $("reactionBar"); if(rb) rb.hidden = false; // reactions: online games only
+        var gcb2 = $("gameChatBtn"); if(gcb2) gcb2.hidden = false; // chat: online games only
         $("lobbyCard").hidden = true;
         $("setupCard").hidden = true;
         $("gameArea").hidden = false;
@@ -1986,6 +2298,7 @@
       function onGameSnapshot(snap){
         var g = snap.val(); if(!g || !gameEntered) return;
         if(g.by === clientId) return; // my own write — local logic already applied it
+        var prevTokens = tokens; // kept for the capture-effect diff below (rendering only)
         var prevFinished = {};
         Object.keys(finished).forEach(function(k){ prevFinished[k] = finished[k]; });
         tokens = normalizeTokens(g.tokens);
@@ -1996,7 +2309,30 @@
         var fin = g.finished || [];
         for(var i=0;i<config.length;i++){ if(fin[i]) finished[i] = true; }
         drawDice(diceVal || 6);
+        // A capture made on another device: burst on that cell on this screen
+        // too, and let the captured token slide home instead of teleporting.
+        // (Visual only — the synced state itself is untouched.)
+        var remoteHits = [];
+        try{
+          prevTokens.forEach(function(row, s){
+            if(!row) return;
+            row.forEach(function(oldProg, t){
+              if(oldProg >= 0 && oldProg <= 50 && tokens[s] && tokens[s][t] === -1 && phase !== "over") remoteHits.push([s, t, oldProg]);
+            });
+          });
+          if(remoteHits.length > 3) remoteHits = []; // a full reset (rematch) is not a capture
+          remoteHits.forEach(function(h){
+            var rel = tokenEls[h[0]] && tokenEls[h[0]][h[1]];
+            if(rel){ rel.classList.add("returning"); setTimeout(function(){ rel.classList.remove("returning"); }, 650); }
+          });
+        }catch(e){ remoteHits = []; }
         renderTokens(); renderStrip(); updateRollBtn();
+        try{
+          remoteHits.forEach(function(h){
+            var oxy = xyFor(h[0], h[1], h[2]);
+            spawnCaptureBurst(oxy[0], oxy[1], PLAYERS[config[turn].pi].color);
+          });
+        }catch(e){}
         // Announce a rank finish that happened on another device, so every
         // screen tells the same story (the finisher's device already did).
         var newFinisher = -1;
@@ -2273,6 +2609,11 @@
       document.querySelectorAll("#reactionBar .reaction-btn").forEach(function(b){
         b.addEventListener("click", function(){ sendReaction(b.getAttribute("data-reaction")); });
       });
+      var lobbyChatBtnEl = $("lobbyChatBtn"); if(lobbyChatBtnEl) lobbyChatBtnEl.addEventListener("click", toggleChat);
+      var gameChatBtnEl = $("gameChatBtn"); if(gameChatBtnEl) gameChatBtnEl.addEventListener("click", toggleChat);
+      var chatCloseBtnEl = $("chatCloseBtn"); if(chatCloseBtnEl) chatCloseBtnEl.addEventListener("click", function(){ setChatOpen(false); });
+      var chatSendBtnEl = $("chatSendBtn"); if(chatSendBtnEl) chatSendBtnEl.addEventListener("click", sendChat);
+      var chatInputEl = $("chatInput"); if(chatInputEl) chatInputEl.addEventListener("keydown", function(e){ if(e.key === "Enter"){ e.preventDefault(); sendChat(); } });
       var rejoinBtnEl = $("rejoinBtn"); if(rejoinBtnEl) rejoinBtnEl.addEventListener("click", doRejoin);
       var rejoinDismissEl = $("rejoinDismissBtn"); if(rejoinDismissEl) rejoinDismissEl.addEventListener("click", function(){ var b=$("rejoinBanner"); if(b) b.hidden = true; });
       // Local games never show the turn timer.
