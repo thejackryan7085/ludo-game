@@ -2000,7 +2000,7 @@
           renderStrip(); renderTokens();
           updateRollBtn();
           ensureTurnTimer._turn = null; startTurnTimer();
-          if(cp.type === "cpu") setTimeout(cpuRoll, 700);
+          if(cp.type === "cpu"){ scheduleCpu(700); if(online) setTimeout(cpuRoll, 700); }
         } else {
           nextTurn();
         }
@@ -2018,7 +2018,7 @@
         updateRollBtn();
         ensureTurnTimer._turn = null; startTurnTimer();
         setStatus(turnStatusText());
-        if(cp.type === "cpu") setTimeout(cpuRoll, 750);
+        scheduleCpu(900);
       }
       function updateRollBtn(){
         var cp = current();
@@ -2029,6 +2029,42 @@
         if(online) ensureTurnTimer(); else { var w=$("turnTimerWrap"); if(w) w.hidden = true; }
       }
       function cpuRoll(){ if(phase === "roll" && current() && current().type === "cpu") rollDice(); }
+
+      // ----- Local CPU auto-play scheduler (single scheduling path) -----
+      // Local games only: online CPU seats (incl. the takeover seat) keep
+      // their existing driver logic (drivesTurn / maybeDriveCpu) untouched.
+      // At most one CPU action is ever pending. Every (re)schedule and every
+      // cancellation bumps cpuGen, so a timer queued for an old turn, an old
+      // match, or before a Leave / mode switch fires as a no-op.
+      var cpuTimer = null, cpuGen = 0;
+      function cancelCpuSchedule(){
+        cpuGen++;
+        if(cpuTimer){ clearTimeout(cpuTimer); cpuTimer = null; }
+      }
+      function scheduleCpu(delay){
+        if(online) return;                       // online: driver logic owns CPU seats
+        if(phase === "over") return;
+        var cp = current();
+        if(!cp || cp.type !== "cpu" || finished[turn]) return;
+        if(cpuTimer){ clearTimeout(cpuTimer); cpuTimer = null; } // one pending action at a time
+        var gen = ++cpuGen, turnAtSchedule = turn;
+        cpuTimer = setTimeout(function(){
+          cpuTimer = null;
+          if(gen !== cpuGen) return;             // superseded or cancelled (leave / new match / mode switch)
+          if(online || phase === "over") return;
+          if(turn !== turnAtSchedule) return;    // turn moved on (e.g. dice was tapped manually)
+          var c = current();
+          if(!c || c.type !== "cpu") return;
+          if(phase === "roll" && !busy){
+            rollDice();
+          } else if(phase === "move" && !busy){
+            var mv = movableTokens(turn, diceVal);
+            if(mv.length) aiMove(mv); else nextTurn();
+          }
+          // phase "anim" / busy: a roll or move is already in progress —
+          // afterRoll / finishMove re-schedule from here, so do nothing.
+        }, delay || 900);
+      }
 
       // ---------- AI ----------
       function aiMove(moves){
@@ -2243,10 +2279,11 @@
         drawDice(0);
         renderTokens(); renderStrip(); updateRollBtn();
         setStatus(turnStatusText());
-        if(current().type === "cpu") setTimeout(cpuRoll, 800);
+        cancelCpuSchedule(); scheduleCpu(900);
         window.scrollTo({ top:0, behavior:"smooth" });
       }
       function backToSetup(){
+        cancelCpuSchedule();
         if(online) leaveRoom();
         phase = "over"; busy = false; clearMovable();
         closeLeaveConfirm();
@@ -2270,7 +2307,7 @@
         drawDice(0); renderTokens(); renderStrip(); updateRollBtn();
         setStatus(turnStatusText() + " Fresh match!");
         toast("New match started");
-        if(current().type === "cpu") setTimeout(cpuRoll, 800);
+        cancelCpuSchedule(); scheduleCpu(900);
       }
       // ----- Leave game (with confirmation popup) -----
       function openLeaveConfirm(){ pauseTurnTimer(); $("leaveOverlay").classList.add("show"); }
