@@ -765,6 +765,35 @@
       .sp-vol input[type="range"]{ width:100%; min-height:28px; accent-color:#f59e0b; cursor:pointer; margin:0; }
       .sp-close{ width:100%; margin-top:6px; }
       @media (max-width:420px){ .sound-panel{ position:fixed; right:10px; left:10px; width:auto; top:64px; } }
+
+      /* ---------- Game switcher (Ludo Royal / Snakes & Ladders) ---------- */
+      .game-switch{ display:flex; gap:6px; background:rgba(7,15,43,.6); border:1px solid var(--gold-line); border-radius:14px; padding:5px; margin-bottom:14px; }
+      .gs-btn{ flex:1 1 0; border:1px solid transparent; background:transparent; color:var(--muted); font-family:"Inter",sans-serif; font-weight:800; font-size:1rem; border-radius:10px; padding:10px 6px; cursor:pointer; min-height:48px; transition:background .15s ease, color .15s ease; }
+      .gs-btn.active{ background:linear-gradient(180deg, #fde047 0%, #f59e0b 70%, #d97706 100%); color:#1e1b4b; box-shadow:0 3px 0 #92400e, 0 6px 14px rgba(245,158,11,.3); }
+
+      /* ---------- Snakes & Ladders ---------- */
+      .sl-hero-art{ width:104px; height:104px; flex:0 0 auto; border-radius:12px; background:linear-gradient(160deg, #fdf6ec 0%, #eec7cb 100%); border:3px solid #b45309; box-shadow:0 8px 20px rgba(0,0,0,.4), inset 0 0 0 2px rgba(255,255,255,.4); display:flex; align-items:center; justify-content:center; font-size:2.5rem; letter-spacing:.1em; }
+      @media (max-width:420px){ .sl-hero-art{ width:88px; height:88px; font-size:2.1rem; } }
+      .sl-game-title{ font-size:1.35rem; font-weight:900; color:#fde047; margin:2px 0 10px; letter-spacing:-.01em; }
+      .sl-chips{ display:flex; gap:8px; margin-bottom:10px; }
+      .sl-chips .pchip{ flex:1 1 0; }
+      .sl-board{ position:relative; width:100%; aspect-ratio:1/1; border-radius:12px; overflow:hidden; background:#fdf6ec; box-shadow:inset 0 0 0 2px rgba(146,64,14,.35), inset 0 5px 16px rgba(15,23,42,.15); }
+      .sl-grid{ position:absolute; inset:0; display:grid; grid-template-columns:repeat(10,1fr); grid-template-rows:repeat(10,1fr); }
+      .sl-cell{ position:relative; border:1px solid rgba(165,95,60,.26); }
+      .sl-cell.cream{ background:#fdf6ec; }
+      .sl-cell.pink{ background:#eec7cb; }
+      .sl-num{ position:absolute; top:2px; left:4px; font-size:clamp(8px,2.1vw,12px); font-weight:800; color:rgba(124,45,62,.82); line-height:1; }
+      .sl-flag{ position:absolute; right:3px; bottom:2px; font-size:clamp(10px,2.8vw,16px); line-height:1; }
+      .sl-svg{ position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
+      #slPins{ position:absolute; inset:0; pointer-events:none; }
+      .sl-pin{ position:absolute; width:7.8%; transform:translate(-50%,-94%); transition:left .18s ease, top .18s ease; z-index:6; filter:drop-shadow(0 3px 3px rgba(60,20,20,.45)); pointer-events:none; }
+      .sl-pin svg{ display:block; width:100%; height:auto; }
+      .sl-pin.hopping{ animation:slHop .19s ease-in-out infinite alternate; }
+      @keyframes slHop{ from{ margin-top:0; } to{ margin-top:-7px; } }
+      .sl-hint{ text-align:center; color:var(--muted); font-weight:700; font-size:.9rem; margin:10px 2px 0; }
+      .dicebar.sl-bar .dice{ display:grid !important; }
+      .status-pill .sl-st{ flex:1 1 auto; min-width:0; line-height:1.3; }
+      @media (prefers-reduced-motion: reduce){ .sl-pin.hopping{ animation:none; } }
     </style>
   </head>
   <body>
@@ -811,8 +840,14 @@
             <button class="btn btn-line" id="rejoinDismissBtn" type="button">Not now</button>
           </div>
         </div>
+        <div class="game-switch" role="group" aria-label="Choose a game">
+          <button type="button" class="gs-btn active" id="gsLudo" aria-pressed="true">👑 Ludo Royal</button>
+          <button type="button" class="gs-btn" id="gsSnakes" aria-pressed="false">🐍 Snakes &amp; Ladders</button>
+        </div>
         <h1>Set up your match</h1>
         <p class="sub">Play with friends on this device (pass &amp; play), against the computer, or a mix of both.</p>
+        <div class="stats-line" id="statsLine"><span id="statsText">🏆 My record — Games: 0 · Wins: 0</span><button class="stats-reset" id="statsResetBtn" type="button">reset</button></div>
+        <div id="ludoSetup">
         <div class="hero-strip" aria-hidden="true">
           <div class="mini-board">
             <div class="mq" style="background:#16a34a"><i style="left:30%;top:30%;background:#16a34a"></i></div>
@@ -823,7 +858,6 @@
           </div>
           <div class="hero-copy"><b>The royal race home 👑</b><span>Roll sixes, capture rivals, guard your blocks — and be the first to bring all four tokens home.</span></div>
         </div>
-        <div class="stats-line" id="statsLine"><span id="statsText">🏆 My record — Games: 0 · Wins: 0</span><button class="stats-reset" id="statsResetBtn" type="button">reset</button></div>
         <div class="online-box">
           <h2>🌐 Play online with friends</h2>
           <p class="sub">Everyone plays on their own phone, live in one match. Create a room and share the code — or join a friend's room.</p>
@@ -868,6 +902,31 @@
             <div class="howto-card"><span class="hc-icon">🏠</span><div><b>Finish exact</b><span>Race up your coloured home column — a token finishes only on an exact roll. First to get all 4 home wins!</span></div></div>
           </div>
           <p class="howto-more">🧱 Two or more of your tokens on one square form a <b>block</b>: opponents can't capture them and can't pass through that square.</p>
+        </div>
+        </div>
+        <div id="slSetup" hidden>
+          <div class="hero-strip" aria-hidden="true">
+            <div class="sl-hero-art">🐍🪜</div>
+            <div class="hero-copy"><b>Race to square 100 🏁</b><span>Roll the dice, climb the ladders and dodge the snakes — land exactly on 100 to win.</span></div>
+          </div>
+          <div class="presets" id="slPresets">
+            <button type="button" class="preset active" data-slpreset="solo">🤖 Me vs Computer</button>
+            <button type="button" class="preset" data-slpreset="duo">👥 2 Players</button>
+            <button type="button" class="preset" data-slpreset="trio">👥 3 Players</button>
+            <button type="button" class="preset" data-slpreset="quad">👥 4 Players</button>
+          </div>
+          <div id="slPlayerRows"></div>
+          <div class="err" id="slSetupErr"></div>
+          <button class="btn btn-main start" id="slStartBtn" type="button">▶ Start game</button>
+          <div class="howto">
+            <summary>How to play</summary>
+            <div class="howto-grid">
+              <div class="howto-card"><span class="hc-icon">🎲</span><div><b>Every roll moves</b><span>No 6 needed to start — your first roll takes you onto the board. A 6 earns an extra turn, but three 6s in a row loses it.</span></div></div>
+              <div class="howto-card"><span class="hc-icon">🪜</span><div><b>Ladders climb</b><span>Land on the bottom of a ladder and climb straight up to the square at its top.</span></div></div>
+              <div class="howto-card"><span class="hc-icon">🐍</span><div><b>Snakes slide</b><span>Land on a snake's head and you slide all the way down its body to its tail. Ouch!</span></div></div>
+              <div class="howto-card"><span class="hc-icon">🏁</span><div><b>Finish exact</b><span>You must land exactly on 100 — roll too much and you stay put while the turn passes.</span></div></div>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -934,6 +993,32 @@
           <button class="btn btn-ghost" id="leaveBtn" type="button">🚪 Leave</button>
         </div>
         <p class="foot-note" id="footNote">Pass &amp; play: hand the device to the next player on their turn.</p>
+      </section>
+
+      <!-- SNAKES & LADDERS GAME -->
+      <section id="slGameArea" hidden>
+        <h2 class="sl-game-title">🐍 Snakes &amp; Ladders</h2>
+        <div class="sl-chips" id="slChips"></div>
+        <div class="status-pill"><span class="pill-dot" id="slPillDot"></span><span class="sl-st" id="slStatusText">Tap Roll to start.</span></div>
+        <div class="board-frame">
+          <div class="sl-board" id="slBoard">
+            <div class="sl-grid" id="slGrid"></div>
+            <svg class="sl-svg" id="slSvg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
+            <div id="slPins"></div>
+          </div>
+        </div>
+        <p class="sl-hint">🐍 Snake = slide down · 🪜 Ladder = climb up · Exact roll to reach 100</p>
+        <div class="dicebar sl-bar">
+          <div class="dice" id="slDice" role="button" aria-label="Dice — tap to roll" tabindex="0"></div>
+          <div class="dice-info">
+            <div class="turn-label"><span class="tdot" id="slTurnDot"></span><span id="slTurnName">—</span></div>
+          </div>
+          <button class="btn btn-main roll-btn" id="slRollBtn" type="button">🎲 Roll</button>
+        </div>
+        <div class="underbar">
+          <button class="btn btn-ghost" id="slLeaveBtn" type="button">🚪 Leave</button>
+        </div>
+        <p class="foot-note">Pass &amp; play: hand the device to the next player on their turn.</p>
       </section>
     </div>
 
@@ -2297,6 +2382,7 @@
         if(active.length < 2){ $("setupErr").textContent = "Pick at least 2 players to start a match."; return; }
         if(active.every(function(a){ return a.type === "cpu"; })){ $("setupErr").textContent = "At least one player must be Human."; return; }
         $("setupErr").textContent = "";
+        activePlay = "ludo";
         statsCountedGame = false; recordGameStart();
         var rbl = $("reactionBar"); if(rbl) rbl.hidden = true; // no reactions in local pass-and-play
         var gcb3 = $("gameChatBtn"); if(gcb3) gcb3.hidden = true; // no chat in local pass-and-play
@@ -2350,6 +2436,7 @@
       $("leaveNoBtn").addEventListener("click", closeLeaveConfirm);
       $("leaveYesBtn").addEventListener("click", function(){
         closeLeaveConfirm();
+        if(!$("slGameArea").hidden){ slBackToSetup(); return; }
         // Local: ends the match and returns to setup.
         // Online: backToSetup -> leaveRoom() marks my seat disconnected in
         // Firebase — the same signal as a dropped connection — so the
@@ -2359,11 +2446,15 @@
       });
       $("newGameBtn").addEventListener("click", backToSetup);
       $("playAgainBtn").addEventListener("click", function(){
+        if(!$("slGameArea").hidden){ $("winOverlay").classList.remove("show"); slRestartMatch(); return; }
         if(online){ if(isHost) hostRestart(); return; }
         $("winOverlay").classList.remove("show");
         restartLocalMatch();
       });
-      $("winSetupBtn").addEventListener("click", backToSetup);
+      $("winSetupBtn").addEventListener("click", function(){
+        if(!$("slGameArea").hidden){ slBackToSetup(); return; }
+        backToSetup();
+      });
       // ----- Sound settings panel -----
       function anythingAudible(){
         return (audioPrefs.musicOn && audioPrefs.musicVol > 0) || (audioPrefs.sfxOn && audioPrefs.sfxVol > 0);
@@ -3200,6 +3291,521 @@
       // Local games never show the turn timer.
       var ttw = $("turnTimerWrap"); if(ttw) ttw.hidden = true;
       checkSavedRejoin();
+
+      // ================= SNAKES & LADDERS (local play) =================
+      // A second, self-contained game sharing the page's dice look, sounds,
+      // winner overlay and "My record" stats with Ludo. Ludo state is never
+      // touched; the two games only meet at the shared overlay buttons,
+      // which route by which game area is visible.
+      var SL_LADDERS = { 2:38, 4:14, 9:31, 21:42, 28:84, 36:44, 51:67, 71:91, 80:100 };
+      var SL_SNAKES = { 16:6, 47:26, 49:11, 56:53, 62:19, 64:60, 87:24, 93:73, 95:75, 98:78 };
+      var activePlay = "";            // "" on setup, "ludo" or "sl" while a game runs
+      var setupGame = "ludo";         // which game's setup is showing
+      var slConfig = [], slPos = [], slTurn = 0, slDiceVal = 0, slPhase = "over", slSixStreak = 0;
+      var slPinEls = [], slSnakePts = {}, slTimers = [], slCpuTimer = null;
+      var slDefaultNames = ["Player 1", "Player 2", "Player 3", "Player 4"];
+      var slRowState = [
+        { name:"You", type:"human" },
+        { name:"Computer", type:"cpu" },
+        { name:"Player 3", type:"off" },
+        { name:"Player 4", type:"off" }
+      ];
+
+      // ----- Extra sounds (through the same effects bus / volume) -----
+      function sndClimb(){ [392, 494, 587, 784].forEach(function(f, i){ setTimeout(function(){ beep(f, .13, "triangle", .1); }, i * 80); }); }
+      function sndSlide(){ [659, 587, 494, 415, 349, 262].forEach(function(f, i){ setTimeout(function(){ beep(f, .12, "sine", .1); }, i * 55); }); }
+
+      // ----- Board geometry: square 1 bottom-left, boustrophedon to 100 top-left -----
+      function slRC(n){ var r = Math.floor((n - 1) / 10), i = (n - 1) % 10; return [r, (r % 2 === 0) ? i : 9 - i]; }
+      function slXY(n){ var rc = slRC(n); return { x:(rc[1] + .5) * 10, y:(9 - rc[0] + .5) * 10 }; } // % coords, y from top
+
+      var SLNS = "http://www.w3.org/2000/svg";
+      function slSvgEl(tag, attrs){ var el = document.createElementNS(SLNS, tag); for(var k in attrs) el.setAttribute(k, attrs[k]); return el; }
+      function slLadderEl(from, to){
+        var a = slXY(from), b = slXY(to);
+        var mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
+        var dx = b.x - a.x, dy = b.y - a.y, len = Math.sqrt(dx * dx + dy * dy);
+        var ang = Math.atan2(dx, -dy) * 180 / Math.PI;
+        var g = slSvgEl("g", { transform:"translate(" + mx.toFixed(2) + " " + my.toFixed(2) + ") rotate(" + ang.toFixed(1) + ")" });
+        var w = 2.6, top = -len / 2 + .8, bot = len / 2 - .8;
+        [-w, w].forEach(function(x){
+          g.appendChild(slSvgEl("line", { x1:x, y1:top.toFixed(2), x2:x, y2:bot.toFixed(2), stroke:"#0284c7", "stroke-width":1.6, "stroke-linecap":"round" }));
+          g.appendChild(slSvgEl("line", { x1:x, y1:top.toFixed(2), x2:x, y2:bot.toFixed(2), stroke:"#7dd3fc", "stroke-width":.85, "stroke-linecap":"round" }));
+        });
+        var rungs = Math.max(2, Math.floor(len / 4.6));
+        for(var i = 1; i <= rungs; i++){
+          var y = top + (bot - top) * i / (rungs + 1);
+          g.appendChild(slSvgEl("line", { x1:-w, y1:y.toFixed(2), x2:w, y2:y.toFixed(2), stroke:"#38bdf8", "stroke-width":1.05, "stroke-linecap":"round" }));
+        }
+        return g;
+      }
+      function slSnakePtsFor(head, tail){
+        var a = slXY(head), b = slXY(tail);
+        var dx = b.x - a.x, dy = b.y - a.y, len = Math.sqrt(dx * dx + dy * dy) || 1;
+        var px = -dy / len, py = dx / len;
+        var waves = len > 55 ? 2.4 : (len > 30 ? 1.9 : 1.4);
+        var amp = Math.min(3.4, len * .17);
+        var pts = [], N = 18;
+        for(var i = 0; i <= N; i++){
+          var t = i / N;
+          var off = Math.sin(t * Math.PI * waves) * amp * (1 - t * .3);
+          pts.push({ x:a.x + dx * t + px * off, y:a.y + dy * t + py * off });
+        }
+        return pts;
+      }
+      function slPathFromPts(pts){
+        var d = "M " + pts[0].x.toFixed(2) + " " + pts[0].y.toFixed(2);
+        for(var i = 1; i < pts.length - 1; i++){
+          var mx = (pts[i].x + pts[i + 1].x) / 2, my = (pts[i].y + pts[i + 1].y) / 2;
+          d += " Q " + pts[i].x.toFixed(2) + " " + pts[i].y.toFixed(2) + " " + mx.toFixed(2) + " " + my.toFixed(2);
+        }
+        var last = pts[pts.length - 1];
+        return d + " L " + last.x.toFixed(2) + " " + last.y.toFixed(2);
+      }
+      function slSnakeEl(head, tail){
+        var pts = slSnakePtsFor(head, tail);
+        slSnakePts[head] = pts; // reused for the slide-down animation
+        var g = slSvgEl("g", {});
+        var d = slPathFromPts(pts);
+        g.appendChild(slSvgEl("path", { d:d, fill:"none", stroke:"#15803d", "stroke-width":3.6, "stroke-linecap":"round", "stroke-linejoin":"round" }));
+        g.appendChild(slSvgEl("path", { d:d, fill:"none", stroke:"#22c55e", "stroke-width":2.6, "stroke-linecap":"round", "stroke-linejoin":"round" }));
+        for(var i = 3; i < pts.length - 2; i += 4){
+          g.appendChild(slSvgEl("circle", { cx:pts[i].x.toFixed(2), cy:pts[i].y.toFixed(2), r:.75, fill:"#16a34a", opacity:.55 }));
+        }
+        var h = pts[0], n1 = pts[1];
+        var hx = h.x - n1.x, hy = h.y - n1.y, hl = Math.sqrt(hx * hx + hy * hy) || 1; hx /= hl; hy /= hl;
+        var ex = -hy, ey = hx;
+        g.appendChild(slSvgEl("line", { x1:(h.x + hx * 1.9).toFixed(2), y1:(h.y + hy * 1.9).toFixed(2), x2:(h.x + hx * 3.4).toFixed(2), y2:(h.y + hy * 3.4).toFixed(2), stroke:"#ef4444", "stroke-width":.5, "stroke-linecap":"round" }));
+        g.appendChild(slSvgEl("circle", { cx:h.x.toFixed(2), cy:h.y.toFixed(2), r:2.05, fill:"#22c55e", stroke:"#15803d", "stroke-width":.55 }));
+        [-1, 1].forEach(function(s){
+          var ecx = h.x + hx * .8 + ex * .95 * s, ecy = h.y + hy * .8 + ey * .95 * s;
+          g.appendChild(slSvgEl("circle", { cx:ecx.toFixed(2), cy:ecy.toFixed(2), r:.62, fill:"#ffffff" }));
+          g.appendChild(slSvgEl("circle", { cx:(ecx + hx * .22).toFixed(2), cy:(ecy + hy * .22).toFixed(2), r:.32, fill:"#14532d" }));
+        });
+        return g;
+      }
+      function slBuildBoard(){
+        var grid = $("slGrid"); grid.innerHTML = "";
+        for(var dr = 0; dr < 10; dr++){
+          var r = 9 - dr;
+          for(var dc = 0; dc < 10; dc++){
+            var n = (r % 2 === 0) ? (r * 10 + dc + 1) : (r * 10 + (9 - dc) + 1);
+            var cell = document.createElement("div");
+            cell.className = "sl-cell" + (((r + dc) % 2 === 0) ? " cream" : " pink");
+            var num = document.createElement("span");
+            num.className = "sl-num"; num.textContent = n;
+            cell.appendChild(num);
+            if(n === 100){
+              var fl = document.createElement("span");
+              fl.className = "sl-flag"; fl.textContent = "🚩"; fl.setAttribute("aria-hidden", "true");
+              cell.appendChild(fl);
+            }
+            grid.appendChild(cell);
+          }
+        }
+        var svg = $("slSvg"); svg.innerHTML = ""; slSnakePts = {};
+        Object.keys(SL_LADDERS).forEach(function(k){ svg.appendChild(slLadderEl(+k, SL_LADDERS[k])); });
+        Object.keys(SL_SNAKES).forEach(function(k){ svg.appendChild(slSnakeEl(+k, SL_SNAKES[k])); });
+      }
+
+      // ----- Pins (map-pin markers with the player's initial) -----
+      function slPinPos(slot){
+        var pos = slPos[slot];
+        var anchor = slXY(pos === 0 ? 1 : pos);
+        var key = pos === 0 ? 1 : pos, group = [], i;
+        for(i = 0; i < slPos.length; i++){ if((slPos[i] === 0 ? 1 : slPos[i]) === key) group.push(i); }
+        var idx = group.indexOf(slot), k = group.length;
+        var px = anchor.x + (idx - (k - 1) / 2) * 3.6;
+        var py = anchor.y + (pos === 0 ? 3.2 : 0) + (k > 1 && idx % 2 === 1 ? 2.0 : 0);
+        // Keep pins on edge squares (1, 10, 91, 100…) inside the board frame.
+        return { x: Math.min(95.9, Math.max(4.1, px)), y: Math.min(97.5, Math.max(5.5, py)) };
+      }
+      function slPlacePins(){
+        slPinEls.forEach(function(el, slot){
+          if(!el) return;
+          var p = slPinPos(slot);
+          el.style.left = p.x + "%"; el.style.top = p.y + "%";
+        });
+      }
+      function slCreatePins(){
+        var host = $("slPins"); host.innerHTML = ""; slPinEls = [];
+        slConfig.forEach(function(cp, slot){
+          var p = PLAYERS[cp.pi];
+          var initial = escapeHtml((cp.name || "?").trim().charAt(0).toUpperCase() || "?");
+          var el = document.createElement("div");
+          el.className = "sl-pin";
+          el.setAttribute("aria-hidden", "true");
+          el.innerHTML = '<svg viewBox="0 0 40 52"><path d="M20 2C10 2 2.5 9.8 2.5 19.2 2.5 31.5 20 50 20 50s17.5-18.5 17.5-30.8C37.5 9.8 30 2 20 2Z" fill="' + p.color + '" stroke="#ffffff" stroke-width="2.6"/><circle cx="20" cy="19" r="11" fill="rgba(0,0,0,.18)"/><text x="20" y="24.5" text-anchor="middle" font-family="Inter,sans-serif" font-size="14.5" font-weight="900" fill="#ffffff">' + initial + "</text></svg>";
+          host.appendChild(el);
+          slPinEls[slot] = el;
+        });
+        slPlacePins();
+      }
+
+      // ----- Timers: every animation step is tracked so Leave/restart cancels cleanly -----
+      function slLater(fn, ms){ var id = setTimeout(fn, ms); slTimers.push(id); return id; }
+      function slClearTimers(){
+        slTimers.forEach(function(id){ clearTimeout(id); }); slTimers = [];
+        if(slCpuTimer){ clearTimeout(slCpuTimer); slCpuTimer = null; }
+      }
+      function slCancelCpu(){ if(slCpuTimer){ clearTimeout(slCpuTimer); slCpuTimer = null; } }
+      // Guarded CPU scheduling, same approach as Ludo's scheduleCpu: the
+      // callback re-checks that a snakes game is live, waiting for a roll,
+      // and that the current seat really is a computer before rolling.
+      function slScheduleCpu(ms){
+        slCancelCpu();
+        slCpuTimer = setTimeout(function(){
+          slCpuTimer = null;
+          if(activePlay !== "sl" || slPhase !== "roll") return;
+          var cp = slConfig[slTurn];
+          if(cp && cp.type === "cpu") slDoRoll();
+        }, ms || 900);
+      }
+
+      // ----- Dice: same ivory look, same PIPS, same Ludo King tumble -----
+      function slDrawDice(v){
+        var el = $("slDice");
+        el.innerHTML = "";
+        el.classList.toggle("six", v === 6);
+        el.classList.toggle("one", v === 1);
+        el.classList.toggle("neutral", !v);
+        if(!v){
+          var nf = document.createElement("span");
+          nf.className = "neutral-face"; nf.textContent = "🐍"; nf.setAttribute("aria-hidden", "true");
+          el.appendChild(nf);
+        } else {
+          for(var i = 0; i < 9; i++){
+            var pip = document.createElement("div");
+            pip.className = "pip" + (PIPS[v] && PIPS[v].indexOf(i) >= 0 ? " on" : "");
+            el.appendChild(pip);
+          }
+        }
+      }
+      function slDoRoll(){
+        if(activePlay !== "sl" || slPhase !== "roll") return;
+        slCancelCpu();
+        slPhase = "anim";
+        sndRoll();
+        slSyncUI();
+        var diceEl2 = $("slDice");
+        diceEl2.classList.add("rolling");
+        var delays = [40, 40, 45, 52, 60, 72, 85, 100, 118, 88], step = 0;
+        (function tumble(){
+          if(step < delays.length){
+            slDrawDice(1 + Math.floor(Math.random() * 6));
+            slLater(tumble, delays[step++]);
+            return;
+          }
+          diceEl2.classList.remove("rolling");
+          slDiceVal = 1 + Math.floor(Math.random() * 6);
+          diceEl2.classList.add("landed");
+          slDrawDice(slDiceVal);
+          slLater(function(){ diceEl2.classList.remove("landed"); }, 420);
+          if(slDiceVal === 6) sndSix();
+          slAfterRoll();
+        })();
+      }
+
+      // ----- Turn flow -----
+      function slSetStatus(msg){ var el = $("slStatusText"); if(el) el.textContent = msg; }
+      function slTurnLabel(cp){
+        if(cp.type === "cpu") return cp.name + " (Computer)";
+        if((cp.name || "").trim().toLowerCase() === "you") return "Your turn";
+        return cp.name + "'s turn";
+      }
+      function slSyncUI(){
+        var chips = $("slChips"); if(!chips) return;
+        chips.innerHTML = "";
+        slConfig.forEach(function(cp, slot){
+          var p = PLAYERS[cp.pi];
+          var chip = document.createElement("div");
+          chip.className = "pchip" + (slot === slTurn && slPhase !== "over" ? " turn" : "");
+          chip.innerHTML = '<div class="pdot" style="background:' + p.color + '"></div>' +
+            '<div class="pname">' + escapeHtml(cp.name) + "</div>" +
+            '<div class="phome">' + (slPos[slot] === 0 ? "At start" : slPos[slot] === 100 ? "Finished! 🏁" : "Square " + slPos[slot]) + "</div>" +
+            (cp.type === "cpu" ? '<span class="crown" title="Computer player">🤖</span>' : "");
+          chips.appendChild(chip);
+        });
+        var cp = slConfig[slTurn];
+        if(cp){
+          $("slTurnDot").style.background = PLAYERS[cp.pi].color;
+          var pd = $("slPillDot"); if(pd) pd.style.background = PLAYERS[cp.pi].color;
+          $("slTurnName").textContent = slPhase === "over" ? "Game over" : slTurnLabel(cp);
+          var rb = $("slRollBtn");
+          rb.disabled = !(slPhase === "roll" && cp.type === "human");
+          rb.textContent = slPhase === "anim" ? "🎲 Rolling…" : "🎲 Roll";
+        }
+      }
+      function slAfterRoll(){
+        var cp = slConfig[slTurn], val = slDiceVal, slot = slTurn;
+        if(val === 6){ slSixStreak++; } else { slSixStreak = 0; }
+        if(slSixStreak >= 3){
+          slSixStreak = 0;
+          slPhase = "anim"; slSyncUI();
+          slSetStatus(cp.name + " rolled three 6s in a row — turn lost! 😬");
+          toast("Three 6s! " + cp.name + " loses the turn");
+          beep(180, .25, "sawtooth", .09);
+          slLater(function(){ slNextTurn(); }, 1300);
+          return;
+        }
+        var from = slPos[slot], target = from + val;
+        if(target > 100){
+          slPhase = "anim"; slSyncUI();
+          slSetStatus(cp.name + " rolled " + val + " — too big! Exactly " + (100 - from) + " needed to finish, so the turn passes.");
+          slLater(function(){ slNextTurn(); }, 1500);
+          return;
+        }
+        slPhase = "anim"; slSyncUI();
+        slSetStatus(cp.name + " rolled " + val + (val === 6 ? " — six!" : "") + " Moving…");
+        var pin = slPinEls[slot];
+        if(pin) pin.classList.add("hopping");
+        var stepPos = from;
+        slLater(function hop(){
+          if(stepPos < target){
+            stepPos++;
+            slPos[slot] = stepPos;
+            slPlacePins();
+            sndStep();
+            slLater(hop, 195);
+            return;
+          }
+          if(pin) pin.classList.remove("hopping");
+          slResolveLanding(val);
+        }, 80);
+      }
+      function slResolveLanding(val){
+        var slot = slTurn, cp = slConfig[slot], pos = slPos[slot];
+        if(pos === 100){ slWinGame(); return; }
+        if(SL_LADDERS[pos]){
+          var top = SL_LADDERS[pos];
+          slSetStatus("🪜 " + cp.name + " landed on a ladder at " + pos + " — climbing to " + top + "!");
+          sndClimb();
+          var pin = slPinEls[slot];
+          if(pin) pin.style.transition = "left .75s ease-in-out, top .75s ease-in-out";
+          slPos[slot] = top;
+          slPlacePins();
+          slSyncUI();
+          slLater(function(){
+            if(pin) pin.style.transition = "";
+            slEndTurn(val);
+          }, 820);
+          return;
+        }
+        if(SL_SNAKES[pos]){
+          var tail = SL_SNAKES[pos];
+          slSetStatus("🐍 Oh no! " + cp.name + " landed on a snake at " + pos + " — sliding down to " + tail + "!");
+          sndSlide();
+          var pts = slSnakePts[pos] || [], pin2 = slPinEls[slot], i = 0;
+          if(pin2) pin2.style.transition = "left .05s linear, top .05s linear";
+          (function slide(){
+            if(i < pts.length){
+              var pt = pts[i++];
+              if(pin2){ pin2.style.left = pt.x + "%"; pin2.style.top = pt.y + "%"; }
+              slLater(slide, 26);
+              return;
+            }
+            if(pin2) pin2.style.transition = "";
+            slPos[slot] = tail;
+            slPlacePins();
+            slSyncUI();
+            slEndTurn(val);
+          })();
+          return;
+        }
+        slEndTurn(val);
+      }
+      function slEndTurn(val){
+        slSyncUI();
+        if(val === 6){
+          slPhase = "roll";
+          var cp = slConfig[slTurn];
+          slSetStatus(cp.name + " rolled a 6 — roll again! 🎲");
+          slSyncUI();
+          slScheduleCpu(850);
+          return;
+        }
+        slNextTurn();
+      }
+      function slNextTurn(){
+        slTurn = (slTurn + 1) % slConfig.length;
+        slSixStreak = 0;
+        slPhase = "roll";
+        var cp = slConfig[slTurn];
+        slSetStatus(cp.type === "cpu" ? cp.name + " (Computer) is thinking… 🤔" : slTurnLabel(cp) + " — tap Roll!");
+        slSyncUI();
+        slScheduleCpu(900);
+      }
+      function slWinGame(){
+        slPhase = "over";
+        var slot = slTurn, w = slConfig[slot];
+        slSetStatus("🏆 " + w.name + " reached square 100 and wins the game!");
+        slSyncUI();
+        sndWin();
+        confetti();
+        // Same "My record" totals as Ludo: a win counts when a human on
+        // this device wins the local game.
+        if(!statsCountedWin && w.type === "human"){
+          statsCountedWin = true;
+          var st = loadStats(); st.wins++; saveStats(st); renderStats();
+        }
+        var rest = [];
+        slConfig.forEach(function(_, s){ if(s !== slot) rest.push(s); });
+        rest.sort(function(a, b){ return slPos[b] - slPos[a]; });
+        var order = [slot].concat(rest);
+        $("winTitle").textContent = w.name + " wins! 🏆";
+        $("winSub").textContent = "First to land exactly on square 100 — what a race!";
+        var podiumEl = $("podium");
+        if(podiumEl){
+          podiumEl.innerHTML = "";
+          var cols = [
+            { slot: order[1], cls:"second", medal:"🥈", block:"2" },
+            { slot: order[0], cls:"first", medal:"🥇", block:"1" },
+            { slot: order[2], cls:"third", medal:"🥉", block:"3" }
+          ];
+          cols.forEach(function(col){
+            if(typeof col.slot !== "number" || !slConfig[col.slot]) return;
+            var cpw = slConfig[col.slot], pw = PLAYERS[cpw.pi];
+            var d = document.createElement("div");
+            d.className = "podium-col " + col.cls;
+            d.innerHTML =
+              '<div class="p-avatar" style="background:radial-gradient(circle at 35% 30%, ' + pw.color + ' 0%, ' + pw.dark + ' 130%)">' + escapeHtml((cpw.name || "?").trim().charAt(0).toUpperCase() || "?") + "</div>" +
+              '<div class="p-medal">' + (col.cls === "first" ? "🏆" : col.medal) + "</div>" +
+              '<div class="p-pname">' + escapeHtml(cpw.name) + "</div>" +
+              '<div class="p-block">' + col.block + "</div>";
+            podiumEl.appendChild(d);
+          });
+        }
+        var list = $("rankList"); list.innerHTML = "";
+        var medals = ["🥇", "🥈", "🥉", "4️⃣"];
+        order.forEach(function(s, i){
+          var row = document.createElement("div");
+          row.innerHTML = "<span>" + medals[i] + " " + escapeHtml(slConfig[s].name) + "</span><span>" + (s === slot ? "Square 100 🏁" : "Square " + slPos[s]) + "</span>";
+          list.appendChild(row);
+        });
+        var rb = $("rematchBtn"); if(rb) rb.style.display = "none";
+        var rh = $("rematchHint"); if(rh) rh.style.display = "none";
+        var pa = $("playAgainBtn");
+        pa.style.display = ""; pa.textContent = "▶ Play again"; pa.disabled = false;
+        slLater(function(){ $("winOverlay").classList.add("show"); }, 650);
+      }
+
+      // ----- Match lifecycle -----
+      function slResetMatch(){
+        slClearTimers();
+        slPos = slConfig.map(function(){ return 0; });
+        slTurn = 0; slDiceVal = 0; slPhase = "roll"; slSixStreak = 0;
+        slBuildBoard();
+        slCreatePins();
+        slDrawDice(0);
+        var cp = slConfig[0];
+        slSetStatus(cp.type === "cpu" ? cp.name + " (Computer) starts — watch it roll!" : slTurnLabel(cp) + " — tap Roll to start!");
+        slSyncUI();
+        slScheduleCpu(900);
+      }
+      function slStartGame(){
+        var active = [];
+        slRowState.forEach(function(r, i){
+          if(r.type !== "off") active.push({ pi:i, name:(r.name || "").trim() || slDefaultNames[i], type:r.type });
+        });
+        if(active.length < 2){ $("slSetupErr").textContent = "Pick at least 2 players to start a match."; return; }
+        if(active.every(function(a){ return a.type === "cpu"; })){ $("slSetupErr").textContent = "At least one player must be Human."; return; }
+        $("slSetupErr").textContent = "";
+        statsCountedGame = false; recordGameStart();
+        activePlay = "sl";
+        slConfig = active;
+        slResetMatch();
+        $("setupCard").hidden = true;
+        $("slGameArea").hidden = false;
+        $("newGameBtn").style.display = "none";
+        $("winOverlay").classList.remove("show");
+        window.scrollTo({ top:0, behavior:"smooth" });
+      }
+      function slRestartMatch(){
+        statsCountedGame = false; recordGameStart();
+        slResetMatch();
+        toast("New Snakes & Ladders match started 🐍");
+      }
+      function slBackToSetup(){
+        slClearTimers();
+        slPhase = "over"; activePlay = "";
+        $("winOverlay").classList.remove("show");
+        $("slGameArea").hidden = true;
+        $("setupCard").hidden = false;
+        $("newGameBtn").style.display = "";
+        window.scrollTo({ top:0, behavior:"smooth" });
+      }
+
+      // ----- Snakes setup UI (mirrors Ludo's local setup) -----
+      function renderSlSetupRows(){
+        var host = $("slPlayerRows"); if(!host) return;
+        host.innerHTML = "";
+        PLAYERS.forEach(function(p, i){
+          var row = document.createElement("div");
+          row.className = "prow" + (slRowState[i].type === "off" ? " off" : "");
+          row.innerHTML =
+            '<span class="dot" style="background:' + p.color + '"></span>' +
+            '<input type="text" maxlength="14" aria-label="' + p.name + ' player name" value="' + escapeHtml(slRowState[i].name) + '" />' +
+            '<select aria-label="' + p.name + ' player type">' +
+              '<option value="human">👤 Human</option>' +
+              '<option value="cpu">🤖 Computer</option>' +
+              '<option value="off">Off</option>' +
+            "</select>";
+          var input = row.querySelector("input"), sel = row.querySelector("select");
+          sel.value = slRowState[i].type;
+          input.addEventListener("input", function(){ slRowState[i].name = input.value; });
+          sel.addEventListener("change", function(){
+            slRowState[i].type = sel.value;
+            row.classList.toggle("off", sel.value === "off");
+            markSlPreset(null);
+          });
+          host.appendChild(row);
+        });
+      }
+      function markSlPreset(name){
+        document.querySelectorAll("#slPresets .preset").forEach(function(b){
+          b.classList.toggle("active", b.getAttribute("data-slpreset") === name);
+        });
+      }
+      document.querySelectorAll("#slPresets .preset").forEach(function(b){
+        b.addEventListener("click", function(){
+          var key = b.getAttribute("data-slpreset");
+          PRESETS[key].forEach(function(t, i){ slRowState[i].type = t; });
+          renderSlSetupRows(); markSlPreset(key);
+        });
+      });
+
+      // ----- Game switcher on the setup screen -----
+      var slRejoinWasVisible = false;
+      function setSetupGame(g){
+        setupGame = g;
+        $("gsLudo").classList.toggle("active", g === "ludo");
+        $("gsSnakes").classList.toggle("active", g === "sl");
+        $("gsLudo").setAttribute("aria-pressed", g === "ludo" ? "true" : "false");
+        $("gsSnakes").setAttribute("aria-pressed", g === "sl" ? "true" : "false");
+        $("ludoSetup").hidden = g !== "ludo";
+        $("slSetup").hidden = g !== "sl";
+        // The rejoin banner belongs to Ludo's online rooms only.
+        var rb = $("rejoinBanner");
+        if(rb){
+          if(g === "sl"){ slRejoinWasVisible = !rb.hidden; rb.hidden = true; }
+          else if(slRejoinWasVisible){ rb.hidden = false; slRejoinWasVisible = false; }
+        }
+      }
+      $("gsLudo").addEventListener("click", function(){ setSetupGame("ludo"); });
+      $("gsSnakes").addEventListener("click", function(){ setSetupGame("sl"); });
+
+      // ----- Snakes wiring -----
+      $("slStartBtn").addEventListener("click", slStartGame);
+      function slHumanRoll(){
+        var cp = slConfig[slTurn];
+        if(cp && cp.type === "human") slDoRoll();
+      }
+      $("slRollBtn").addEventListener("click", slHumanRoll);
+      $("slDice").addEventListener("click", slHumanRoll);
+      $("slDice").addEventListener("keydown", function(e){ if(e.key === "Enter" || e.key === " "){ e.preventDefault(); slHumanRoll(); } });
+      $("slLeaveBtn").addEventListener("click", openLeaveConfirm);
+      renderSlSetupRows();
+      slDrawDice(0);
 
       renderSetupRows();
       // ---------- My record (local stats, this device only) ----------
